@@ -1,0 +1,1836 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<link rel="icon" href="data:,">
+<title>Macdonald Lab｜動かして学ぶ修正 Macdonald 多項式</title>
+<meta name="description" content="Young 図形をドラッグすると、修正 Macdonald 多項式はどう変わる？ 行列式を自分で偏微分しながら、Garsia–Haiman 加群の二重次数と既約分解を調べられます。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="Macdonald Lab｜動かして学ぶ修正 Macdonald 多項式">
+<meta property="og:description" content="Young 図形をドラッグすると、修正 Macdonald 多項式はどう変わる？ 行列式を自分で偏微分しながら、Garsia–Haiman 加群の二重次数と既約分解を調べられます。">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Macdonald Lab｜動かして学ぶ修正 Macdonald 多項式">
+<meta name="twitter:description" content="Young 図形をドラッグすると、修正 Macdonald 多項式はどう変わる？ 行列式を自分で偏微分しながら、Garsia–Haiman 加群の二重次数と既約分解を調べられます。">
+<style>:root{
+ --ink:#162e36;--mid:#465e64;--ghost:#597078;--paper:#fafaf7;--white:#fff;--line:#dbe2de;
+ --board:#f7f9f6;--dim:#eff3f1;--brand:#086759;--pale:#e3f3ec;--cell:#147968;--face:#fff;
+ --t:#ba4934;--tbg:#ffefe7;--q:#1e679f;--qbg:#e7f2fc;--focus:#de7e33;
+ --serif:"Iowan Old Style",Georgia,"Times New Roman","Hiragino Mincho ProN","Yu Mincho",serif;
+ --math:"Times New Roman","STIX Two Math",serif;
+ --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif
+}
+html.dark{color-scheme:dark;--ink:#e7f1ed;--mid:#bfd2ce;--ghost:#a1b7b9;--paper:#101d22;--white:#18292f;--line:#34484b;--board:#14242a;--dim:#23383e;--brand:#74d5ba;--pale:#1d433f;--cell:#21816f;--t:#ffaa91;--tbg:#442e2d;--q:#8ccaff;--qbg:#1a3b54;--focus:#f9ad6c}
+*{box-sizing:border-box}
+html{scroll-padding-top:82px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.8 var(--sans);-webkit-font-smoothing:antialiased;letter-spacing:.012em}
+a,button,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a,select{cursor:pointer;font:inherit;color:inherit}
+button,select{border-radius:7px;padding:6px 11px;line-height:1.45;font-size:13px;min-height:34px;font-weight:500;border:1px solid var(--line);background:var(--white)}
+button{transition:background .16s,color .16s,border-color .16s}
+select{padding-right:5px}
+a{text-decoration:none}
+button:hover:enabled,select:hover{background:var(--dim);border-color:var(--ghost)}
+button:disabled{cursor:default;opacity:.42}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--white)}
+.link,.link:hover:enabled{font-size:14px;background:none;border:none;border-radius:0;padding:0;min-height:0;display:inline;color:var(--brand);border-bottom:1px dotted currentColor;line-height:1.6;font-weight:500}
+.link:hover:enabled,.link:hover{color:var(--t)}
+[hidden]{display:none!important}
+::selection{background:var(--pale);color:var(--brand)}
+.wrap{width:min(1100px,93%);margin:0 auto}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:21}
+.navbar,.end,nav,.row,.group,.bar,.withIcon,.choices,.seg,.walk,.logo,.eyebrow{display:flex;align-items:center}
+.navbar,.row{justify-content:space-between;gap:12px}
+.navbar{min-height:65px}
+.logo{font:600 24px/1.2 var(--serif);white-space:nowrap;letter-spacing:-.035em}
+.logo svg{margin-right:10px}
+.logo em{font-weight:400;color:var(--brand);margin-left:6px}
+nav{gap:clamp(12px,3vw,44px);height:66px}
+nav a{display:flex;align-items:center;height:100%;color:var(--ghost);font-size:14px;position:relative;font-weight:500}
+nav i{font:italic 16px var(--serif);margin-right:7px}
+nav a.active,nav a:hover,header .quiet:hover{color:var(--brand)}
+nav a.active:after{content:"";height:2px;background:var(--brand);position:absolute;bottom:-1px;left:0;right:0}
+.end{gap:18px}
+.round{padding:0;width:34px;flex-shrink:0;border-radius:50%;font:20px var(--sans)}
+main{padding-bottom:56px}
+section{margin:64px 0 0}
+#young{margin-top:36px}
+.eyebrow{font:600 11px var(--sans);letter-spacing:.18em;gap:11px;color:var(--brand)}
+.eyebrow span{font:italic 16px var(--serif);letter-spacing:0;display:inline-flex;align-items:center;gap:10px}
+.eyebrow span:after{content:"";width:30px;height:1px;background:var(--brand)}
+h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:.005em;line-height:1.42;margin:6px 0 8px;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,44px)}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:16px;line-height:1.5;margin:0;font-weight:600}
+p{margin:8px 0 16px}
+.intro{color:var(--mid);font-size:16px;line-height:1.9;margin:0 0 23px}
+.math,i{font:italic 1.1em var(--math);letter-spacing:0}
+.math{font-style:normal;font-size:20px;line-height:1.7;overflow-wrap:anywhere}
+.math i,.math .math{font-size:1em}
+.math sub,.math sup{font-size:.65em;line-height:0}
+.math sub{margin-left:1px}
+.q{color:var(--q)}.t{color:var(--t)}
+.quiet,.hint{color:var(--ghost);font-size:13px;line-height:1.7}
+.row{flex-wrap:wrap}
+.group,.withIcon{gap:8px;font-size:13px}
+.plate{background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 8px #0c403405;overflow:hidden}
+.bar{gap:16px;flex-wrap:wrap;padding:13px 24px;border-bottom:1px solid var(--line);background:var(--board);font-size:14px}
+#size{font:18px var(--math);min-width:63px}
+.choices{gap:7px;flex-wrap:wrap;flex:1}
+.choice{height:42px;min-width:44px;display:grid;place-items:center;padding:4px 7px}
+.choice svg{display:block}
+.choice[aria-pressed=true],.choice[aria-pressed=true]:hover{color:var(--brand);background:var(--pale);border-color:var(--brand)}
+.twocol{display:grid;grid-template-columns:1fr 1fr}
+.twocol>div{padding:23px 26px;min-width:0}
+.twocol>div+div{border-left:1px solid var(--line)}
+.twocol>div>.row:first-child{min-height:35px}
+.figures>div{padding:20px 26px 15px}
+.figures .hint{text-align:center;min-height:24px}
+.board,.plot{height:244px;position:relative;display:grid;place-items:center;margin:10px 0;user-select:none}
+.board{background:radial-gradient(circle,color-mix(in srgb,var(--ghost) 21%, transparent) 1px, transparent 1.25px) 50% 50% / 18px 18px;border-radius:8px}
+.board svg,.plot svg{display:block;overflow:visible}
+.boxes{position:relative;display:grid;gap:3px}
+.boxes button{min-height:0;padding:0;display:flex;align-items:center;justify-content:center;line-height:1;font-family:var(--math);font-size:var(--f);border-radius:5px;position:relative;font-variant-numeric:lining-nums}
+.boxes .add{background:var(--white);color:var(--brand);border:1.5px dashed color-mix(in srgb,var(--brand) 68%,transparent);font:400 min(26px,var(--f))/1 var(--sans)}
+.boxes .add:hover{background:var(--pale);border-color:var(--brand)}
+.boxes .cell,.boxes .cell:disabled{background:var(--cell);color:var(--face);border:1px solid transparent;opacity:1}
+.boxes .cell:hover:enabled{background:var(--t);color:var(--white);border-color:transparent}
+.boxes .cell:enabled:after{content:"−";position:absolute;right:3px;top:3px;width:var(--cap);height:var(--cap);font:500 var(--cap)/.88 var(--sans);background:#ffffff30;border-radius:50%}
+.boxes .cell:enabled:hover:after{background:transparent}
+.boxes .tiny:enabled:after{content:none}
+.boxes sup{font-size:.62em;line-height:0}
+.ax{position:absolute;font:italic 18px var(--math)}
+.ax.x{right:-21px;bottom:12%}.ax.y{left:10%;top:-24px}
+#total{font-size:18px}
+.plot{display:block;overflow:auto;scrollbar-width:thin}
+.plot-box{position:relative;margin:auto}
+.plot .ball{border:0;padding:0;position:absolute;min-height:0;display:grid;place-items:center;background:transparent;transform:translate(-50%,-50%);border-radius:50%;font:500 var(--text) var(--sans);font-variant-numeric:tabular-nums}
+.ball:before{content:"";position:absolute;background:var(--fill);width:var(--diam);height:var(--diam);border-radius:50%;z-index:-1}
+.plot .ball:hover:enabled,.plot .ball[aria-pressed=true]{border:none;background:transparent;color:var(--ink)}
+.ball.white,.plot .ball.white:hover:enabled,.plot .ball.white[aria-pressed=true]{color:white}
+.plot .ball:hover:before,.plot .ball[aria-pressed=true]:before{outline:2px solid var(--ink);outline-offset:2px}
+.plot text{fill:var(--mid);font:13px var(--sans)}
+.plot .axis{font:italic 19px var(--math)}
+.reader{min-height:62px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px 17px;padding:10px 20px;background:var(--pale);color:var(--brand);font-size:14px;text-align:center}
+.reader button{background:none;color:inherit;border:none}
+.reader .math{font-size:21px}
+.expansion{padding:20px 26px}
+.seg{gap:3px;background:var(--dim);padding:3px;border-radius:8px}
+.seg button{min-height:30px;padding:4px 14px;border:0;background:transparent;color:var(--mid)}
+.seg button[aria-pressed=true]{background:var(--white);color:var(--ink);box-shadow:0 1px 3px #0a313118}
+#spec{font-size:16px}
+.formula{font-size:clamp(20px,2.3vw,26px);padding:18px 0 12px;line-height:1.95;position:relative}
+.formula.trim{max-height:230px;overflow:hidden;mask-image:linear-gradient(to bottom,#000 74%,transparent)}
+.formula .term{display:inline-block;vertical-align:baseline;max-width:100%;margin-right:.15em}
+.formula .op{margin:0 .3em 0 .13em}
+.polybit{font:inherit;line-height:1.25;display:inline-block;min-height:0;padding:.04em .08em;border:none;border-radius:4px;background:none}
+button.polybit:hover:enabled,.polybit.chosen{background:var(--pale);outline:1px solid var(--brand)}
+.frac{vertical-align:middle;display:inline-flex;flex-direction:column;align-items:center;line-height:1.25;font-size:.8em;margin:0 .12em}
+.frac>span:first-child{border-bottom:1px solid currentColor;min-width:100%;text-align:center}
+.under{margin-top:13px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--mid)}
+#basis-info{max-width:85%}
+#copyfield{width:100%;height:72px;margin-top:12px}
+.walk{align-items:baseline;margin:20px 0;gap:14px;color:var(--mid);line-height:2}
+.tag{font-size:12px;font-weight:600;border-radius:4px;background:var(--tbg);color:var(--t);padding:2px 9px;white-space:nowrap}
+details{border-top:1px solid var(--line);padding:0 4px}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:550;list-style:none;padding:13px 0}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"＋";color:var(--brand);margin-right:12px}
+details[open]>summary:before{content:"−"}
+details p,details li,#refs p,#refs li{color:var(--mid);max-width:920px}
+#comptable{padding-bottom:18px}
+.comp{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:14px;border-top:1px solid var(--line);padding:9px 0}
+.comp .math{font-size:18px}
+.comp button{font:italic 17px var(--math)}
+.family{border-top:1px solid var(--line);padding:18px 26px}
+.family p{margin:5px 0}
+#d-bar{justify-content:space-between;gap:10px}
+#det{padding:20px;overflow:auto;border-bottom:1px solid var(--line);text-align:center}
+.detwrap{max-width:100%;overflow:auto}
+.matrix{display:inline-grid;vertical-align:middle;border-inline:1.6px solid var(--ink);padding:2px 11px;column-gap:18px;margin:5px}
+.dgrid>div{display:flex;flex-direction:column;gap:14px}
+#operators{display:grid;gap:6px}
+#operators button{font:19px var(--math);min-height:40px;background:var(--qbg);color:var(--q);border:none}
+#operators button.t{background:var(--tbg);color:var(--t)}
+#operators button:hover:enabled{outline:1.5px solid currentColor}
+#deriv{font-size:21px;overflow:auto;max-height:235px}
+#coords{font-size:14px;color:var(--mid)}
+#d-map{flex:1;min-height:103px;display:flex;align-items:center;justify-content:center}
+.dtiles{display:grid;gap:5px;width:100%;max-width:410px;margin:auto}
+.dtiles button{border-radius:6px;padding:3px 1px;min-height:42px;background:var(--board);font:18px var(--math);color:var(--ink);font-variant-numeric:tabular-nums}
+.dtiles button:hover:enabled{border-color:var(--brand);background:var(--pale)}
+.dtiles button[aria-pressed=true],.dtiles button[aria-pressed=true]:hover:enabled{background:var(--brand);border-color:var(--brand);color:var(--white)}
+.dtiles button[aria-pressed=true] i{color:inherit}
+.dtiles span{display:grid;place-items:center;font:italic 15px var(--math)}
+#d-basis{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0;max-height:235px;overflow:auto;padding:3px}
+#d-basis button{font-size:18px;line-height:1.45;text-align:left;max-width:100%}
+#d-frob{color:var(--mid);font-size:14px}
+#refs{border-top:2px solid var(--line);padding-top:22px;font-size:14px}
+#refs h2{font-size:24px}
+#refs ol{padding-left:22px;overflow-wrap:anywhere}
+#refs .row{margin-top:30px}
+@media(max-width:870px){
+ .twocol>div,.bar,.expansion,.family{padding:16px}
+ .figures h3{font-size:14px}
+ .figures .math{font-size:18px}
+ .bar{gap:9px}
+ .choices{gap:5px}
+ .navbar{gap:8px}
+ .end{gap:8px}
+ nav a{font-size:13px}
+}
+@media(max-width:750px){
+ html{scroll-padding-top:107px}
+ .wrap{width:94%}
+ .navbar{display:grid;grid-template-columns:1fr auto;gap:0;padding-top:9px}
+ .logo{font-size:21px}
+ nav{grid-column:1/-1;grid-row:2;justify-content:space-around;height:43px;gap:0}
+ nav a{font-size:13px}
+ nav i{font-size:14px;margin-right:4px}
+ .twocol{display:block}
+ .twocol>div+div{border-top:1px solid var(--line);border-left:0}
+ .board,.plot{height:213px}
+ #young{margin-top:22px}
+ .intro{font-size:14px}
+ .walk{display:block;font-size:14px}
+ .tag{margin-right:6px}
+ .choices{order:5;flex-basis:100%}
+ #transpose{margin-left:auto}
+ #basis-info{max-width:100%}
+ h1{font-size:clamp(24px,7vw,33px)}
+ h2{font-size:clamp(22px,5.3vw,30px)}
+ .comp{grid-template-columns:1fr}
+ .comp button{justify-self:start}
+ .seg button{padding:4px 10px}
+ .expansion .row{gap:9px}
+ .row{gap:8px}
+ .group{gap:6px}
+ .matrix{font-size:17px;column-gap:10px}
+ .dgrid>div>.row h3{font-size:15px}
+ .dgrid .group button{font-size:12px;padding:6px}
+ .math{font-size:18px}
+ section{margin-top:46px}
+ .reader{gap:3px 10px}
+ .reader .math{font-size:18px}
+}
+@media(max-width:380px){
+ .twocol>div,.bar,.expansion,.family{padding:12px}
+ .board,.plot{height:205px}
+ button,select{font-size:12px;padding:6px 8px}
+ .figures h3{font-size:13px}
+ .choice{min-width:38px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{header,button.link,#latex{display:none}body{background:white}.plate{break-inside:avoid}.formula.trim{max-height:none;mask-image:none}}
+.plate,.term,.formula,.twocol>div,.comp,.comp>span{min-width:0}
+.choices .choice[aria-pressed=true]:hover:enabled{background:var(--pale);color:var(--brand)}
+.seg button[aria-pressed=true]:hover:enabled{background:var(--white);color:var(--ink)}
+#det .matrix{letter-spacing:0}
+#plot{overscroll-behavior-x:contain}
+@media(min-width:751px) and (max-height:920px){
+ #young{margin-top:22px}
+ #young h1{font-size:36px;margin:2px 0}
+ #young .intro{margin-bottom:15px;font-size:15px}
+ .figures>div{padding-top:14px;padding-bottom:12px}
+ .bar{padding-top:10px;padding-bottom:10px}
+ .board,.plot{height:214px;margin:6px 0}
+ .reader{min-height:52px;padding:7px 14px}
+ .expansion{padding-top:14px}
+ .formula{padding:10px 0 7px}
+}
+@media(max-width:750px){
+ .seg button{padding:4px 9px;font-size:12px}
+ .board,.plot{height:198px;margin:8px 0}
+ .figures>div{padding-block:11px}
+ .bar .choices{gap:4px}
+ .reader .math{font-size:18px}
+ .figures .hint{font-size:12px}
+}
+@media(max-width:380px){.seg button{padding:4px 6px;font-size:12px}.seg{gap:0}}
+main{overflow-anchor:none}
+#formula .polybit{font-size:1em;font-weight:400}
+#deriv{overflow-wrap:anywhere}
+#d-basis .math{overflow-wrap:anywhere}
+@media (max-width:480px){.box-note{font-size:12px}.dtiles button{font-size:14px}.dtiles{gap:3px}}
+
+/* Shape editing. Only the drawing surface captures touch gestures. */
+#choices{position:relative;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:3px 1px}
+#choices .choice{flex:none}
+.board,.boxes button{touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.board{background:var(--board);overflow:hidden;isolation:isolate;box-shadow:inset 0 0 0 1px var(--line)}
+.board:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,color-mix(in srgb,var(--ghost) 15%,transparent) 1px,transparent 1.2px) center/17px 17px;z-index:-1}
+.boxes button{cursor:crosshair;transition:background .1s,border-color .1s,box-shadow .1s;padding:0;border-radius:12%}
+.boxes button:focus-visible{outline-offset:0}
+.boxes button span{pointer-events:none}
+.boxes .blank,.boxes .limit,.boxes .limit:hover:enabled{background:color-mix(in srgb,var(--white) 58%,transparent);border:1px solid color-mix(in srgb,var(--line) 83%,transparent)}
+.boxes .limit,.boxes .limit:hover:enabled{opacity:.5;cursor:not-allowed}
+.boxes .cell,.boxes .cell:hover:enabled{color:var(--face);background:var(--cell);box-shadow:0 2px 2px #15543d12,inset 0 -2px 0 #052e311c}
+.boxes .cell:enabled:after{display:none}
+.boxes .will-add,.boxes .will-add:hover:enabled{background:var(--pale);border:1px dashed var(--brand);color:var(--brand)}
+.boxes .cell.will-cut,.boxes .cell.will-cut:hover:enabled{background:var(--tbg);border:1px dashed var(--t);color:var(--t);box-shadow:none}
+.board.painting *{pointer-events:none}
+.board.painting{cursor:crosshair;box-shadow:inset 0 0 0 1px var(--brand)}
+.ax.x{right:-13px;bottom:3px}.ax.y{top:-18px;left:6px}
+.drawing-tools,.chart-foot{display:flex;align-items:center;gap:8px;min-height:31px;margin:0 0 4px}
+.drawing-tools{justify-content:center}
+.small{font-size:12px;min-height:29px;padding:4px 11px}
+.chart-title .seg button{padding:4px 10px;font-size:13px;white-space:nowrap}
+.chart-foot,.chart-foot .link{font-size:13px}
+.chart-foot{color:var(--mid)}
+#total{color:var(--ink)}
+.plot .ball.rep-tile{border-radius:9px;border:1px solid color-mix(in srgb,var(--brand) 26%,var(--line));background:var(--pale);color:var(--brand);font:normal 17px/1.18 var(--math);display:flex;align-items:center;justify-content:center;flex-direction:column;overflow-wrap:normal;white-space:nowrap;box-shadow:0 2px 2px #154d3307}
+.plot .ball.rep-tile.solo{font-size:21px}
+.plot .rep-tile:before{display:none}
+.plot .ball.rep-tile:hover:enabled,.plot .ball.rep-tile[aria-pressed=true]{background:var(--brand);color:var(--white);border:1px solid var(--brand)}
+.plot .ball.rep-tile[aria-pressed=true]{outline:1px solid var(--brand);outline-offset:2px}
+.rep-tile small{font:11px var(--sans)}
+.rep-tile sup{font-size:.66em}
+.readout{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 15px;min-width:0}
+.readout .math,.calculation{min-width:0;max-width:100%}
+.readout.wide{display:grid;grid-template-columns:1fr;text-align:left;gap:4px}
+/* The baseline of ch is above the arrow, including on wrapped lines. */
+.piece{white-space:nowrap}
+.ch-image{display:inline-flex;align-items:center;gap:12px;min-width:0;max-width:100%}
+.arrow-ch{display:inline-block;position:relative;min-width:37px;flex:none;text-align:center;vertical-align:middle;line-height:1;font:normal 24px/1 var(--math);margin:4px 3px 0}
+.arrow-ch>span:first-child{position:absolute;left:0;bottom:74%;width:100%;font:normal 14px/1 var(--math)}
+.arrow-ch>span:last-child{display:block}
+.readout.wide .ch-image{margin-block:3px}
+.reader .link{font-size:13px;border-bottom:1px dotted currentColor}
+#view-formula{font-size:clamp(18px,2vw,23px);color:var(--brand);padding:8px 0 0}
+#math-pair .formula{line-height:1.75}
+#formula{padding:0 0 8px}
+#math-pair .trim{max-height:168px}
+#view-formula .polybit{font-size:1em;font-weight:400}
+#math-pair .polybit.chosen{background:var(--pale)}
+#math-pair .term{overflow-wrap:normal}
+#formula-note{max-width:100%}
+#young .intro .math{font-size:1.23em}
+#young .figures .hint{line-height:1.55}
+#module .intro .math{font-size:1.25em}
+/* Worked examples. */
+.lesson{--step-pad:clamp(20px,3.5vw,46px)}
+.chapterstep{padding:26px var(--step-pad)}
+.chapterstep+.chapterstep{border-top:1px solid var(--line)}
+.chapterstep h3{display:flex;gap:10px;align-items:baseline;font-size:18px;line-height:1.6;margin-bottom:14px}
+.chapterstep h3>span{display:block;color:var(--brand);font:italic 24px var(--serif);min-width:17px}
+.chapterstep p{color:var(--mid);max-width:940px;line-height:1.95;text-wrap:pretty}
+.chapterstep p:last-child{margin-bottom:0}
+.chapterstep b{color:var(--ink);font-weight:600}
+.chapterstep p .math{font-size:1.23em;color:var(--ink)}
+.from-box{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(20px,4vw,54px);background:var(--board);border-radius:10px;padding:20px;margin:16px 0}
+.example-shape{display:grid;--box:46px;gap:3px}
+.example-shape button{font:normal 21px var(--math);padding:0;background:var(--white);border:1px solid currentColor}
+.example-shape .constant,.example-shape .mix{color:var(--brand)}
+.example-shape button[aria-pressed=true],.example-shape button:hover:enabled{background:var(--pale);color:var(--brand);box-shadow:inset 0 0 0 1px currentColor}
+.example-shape button.q[aria-pressed=true],.example-shape button.q:hover:enabled{background:var(--qbg);color:var(--q)}
+.example-shape button.t[aria-pressed=true],.example-shape button.t:hover:enabled{background:var(--tbg);color:var(--t)}
+.arr{font:24px var(--serif);color:var(--ghost)}
+.example-det{white-space:nowrap;font-size:23px}
+.example-det .matrix{grid-template-columns:repeat(3,auto);column-gap:5px;padding-inline:6px}
+.example-det .matrix>span{display:flex;flex-direction:column;align-items:center;padding-inline:10px;border-radius:5px}
+[data-column].lit{background:var(--pale);color:var(--brand)}
+[data-column].q.lit{background:var(--qbg);color:var(--q)}
+[data-column].t.lit{background:var(--tbg);color:var(--t)}
+.col-hint{font-size:14px;max-width:235px;color:var(--mid);min-height:76px}
+.identity{font-size:clamp(20px,2.2vw,26px);text-align:center;margin:16px 0;color:var(--brand);line-height:1.95}
+.identity span{display:inline-block}
+.example-pair{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start;margin:22px 0 2px}
+.table-head,#example-grades button{display:grid;grid-template-columns:.7fr 1.55fr 1.65fr .5fr;align-items:center;text-align:center;width:100%;padding:6px 0}
+.table-head{font-size:13px;color:var(--mid);padding:6px 0}
+#example-grades button{font-size:18px;min-height:49px;margin-bottom:5px;line-height:1.55}
+#example-grades button:hover:enabled,#example-grades button[aria-pressed=true]{background:var(--pale);border-color:var(--brand);color:var(--brand)}
+.example-table .hint{text-align:center;margin-top:11px}
+.explanation{background:var(--board);border-radius:10px;padding:19px 24px;min-height:310px;display:flex;flex-direction:column;justify-content:center}
+.explanation h4{font-size:16px;font-weight:600;margin:0 0 6px;color:var(--brand)}
+.explanation p{font-size:14px;line-height:1.8;margin:6px 0}
+.explanation .math{line-height:1.5}
+.subspace,.diff-list{text-align:center}
+#example-lines{background:var(--board);border-radius:10px;padding:9px 20px;margin:18px 0}
+.lesson-line{display:grid;grid-template-columns:140px auto;align-items:baseline;padding:8px 0}
+.lesson-line+.lesson-line{border-top:1px solid var(--line)}
+.lesson-line>span{font-size:14px;color:var(--mid)}
+.lesson-line .math{font-size:clamp(18px,2.1vw,23px);line-height:1.9;min-width:0}
+.lesson-line .polybit{padding:1px 4px;font:inherit;line-height:1.4;max-width:100%;color:var(--ink);vertical-align:baseline}
+.theorem-box{background:color-mix(in srgb,var(--pale) 55%,var(--white))}
+.theorem-box .eyebrow{margin:4px 0 10px}
+.theorem-box .identity{font-size:clamp(21px,2.5vw,30px)}
+@media(min-width:751px) and (max-width:980px){
+ nav{gap:14px}
+ .chart-title .seg button{font-size:12px;padding-inline:6px}
+ .chart-title{gap:5px}
+ .example-pair{gap:15px}
+ .col-hint{max-width:195px}
+ .example-det{font-size:21px}
+}
+@media(max-width:750px){
+ .board{height:211px}
+ .plot{height:195px}
+ .chart-title .seg button{font-size:12px;padding-inline:7px}
+ .chapterstep{padding:20px 16px;font-size:14px}
+ .chapterstep h3{font-size:16px;margin-bottom:10px}
+ .from-box{gap:10px;padding:14px 8px}
+ .example-shape{--box:36px}
+ .example-shape button{font-size:20px}
+ .example-det{font-size:19px}
+ .example-det .matrix{column-gap:2px;padding-inline:4px;margin-inline:1px}
+ .example-det .matrix>span{padding-inline:5px}
+ .arr{font-size:17px}
+ .col-hint{max-width:100%;flex-basis:100%;text-align:center;font-size:13px;min-height:0}
+ .example-pair{display:block}
+ .example-table{max-width:480px;margin:0 auto 12px}
+ .explanation{min-height:0;padding:15px}
+ .lesson-line{grid-template-columns:1fr;padding:9px 0}
+ #example-lines{padding:4px 12px}
+ .lesson-line>span{font-size:12px}
+ .lesson-line .math{font-size:18px}
+ .lesson-line .polybit{padding:0 2px}
+ .chart-foot,.chart-foot .link{font-size:12px}
+ .reader .readout{gap:3px 7px}
+ .ch-image{gap:4px}
+ .reader .calculation{font-size:13px}
+ .board .boxes button{touch-action:none}
+}
+@media(max-width:380px){
+ nav a{font-size:11px}nav i{font-size:12px}
+ .chart-title{gap:4px}
+ .chart-title .seg button{font-size:11px;padding-inline:5px}
+ .from-box{gap:5px}
+ .chapterstep{padding:14px 11px}
+ .example-shape{--box:32px}
+ .example-shape button{min-height:0}
+ .example-det{font-size:16px}
+}
+@media print{#math-pair .formula.trim{max-height:none;mask-image:none}}
+
+@media(max-width:405px), (min-width:751px) and (max-width:825px){
+ .shape-name{font-size:12px}
+}
+#lambda{white-space:nowrap}
+.boxes [data-cell="0,0"]{cursor:crosshair}
+#example-lines .polybit.chosen{background:var(--pale);box-shadow:0 0 0 2px var(--white)}
+@media(hover:hover){
+ .boxes .cell.will-cut:hover:enabled{cursor:grab}
+}
+
+/* In-page navigation and shape selectors shared by chapters 02 and 03. */
+#young .intro{margin-bottom:4px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+#gh-help{display:inline-flex;align-items:center;gap:9px;color:var(--brand);font-weight:550;font-size:15px;margin:0 0 13px;padding:5px 0}
+#gh-help span{font:italic 16px var(--serif);transition:transform .18s}
+#gh-help:hover{text-decoration:underline;text-underline-offset:4px}
+#gh-help:hover span{transform:translateY(2px)}
+:is(#lesson-bar,#d-controls){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:15px clamp(12px,2vw,24px)}
+:is(#lesson-presets,#d-presets){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+:is(#lesson-presets,#d-presets) button{display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 4px;text-align:left;background:var(--white);color:var(--mid)}
+:is(#lesson-presets,#d-presets) button span{font:17px/1.2 var(--math);white-space:nowrap}
+:is(#lesson-presets,#d-presets) small{display:block;font:11px/1.5 var(--sans);letter-spacing:.01em;white-space:nowrap;margin-top:2px}
+:is(#lesson-presets,#d-presets) button[aria-pressed=true],:is(#lesson-presets,#d-presets) button:hover:enabled{color:var(--brand);background:var(--pale);border-color:var(--brand)}
+:is(#lesson-shape,#d-shape){font:17px var(--math)}
+.example-det{max-width:100%;overflow-x:auto;scrollbar-width:thin;overflow-wrap:normal}
+.example-det .matrix>span{padding-inline:8px;white-space:nowrap}
+.example-det .matrix>span span{line-height:1.7}
+.degree-tally{display:flex;align-items:center;gap:7px 26px;flex-wrap:wrap;font-size:15px}
+#example-grades{max-height:346px;overflow-y:auto;position:relative;padding:4px;scrollbar-width:thin;scroll-padding:6px;overscroll-behavior:contain}
+.table-head{padding:6px 4px}
+#example-grades button>span{padding:0 2px;min-width:0}
+#example-grades button>span:first-child{white-space:nowrap}
+.example-pair .math{overflow-wrap:normal}
+.sample-eq{max-height:144px;overflow:auto;scrollbar-width:thin;font-size:18px}
+.sample-details{margin:6px 0}
+.sample-details summary{font-size:13px;padding:9px 0}
+.sample-details .math{font-size:17px}
+#trace-help{margin-top:21px}
+#trace-help summary{color:var(--brand)}
+#trace-help p{font-size:14px}
+#trace-picks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+#trace-picks button{min-width:58px;padding:3px 10px;line-height:1.5}
+.trace-wrap{overflow-x:auto}
+.trace-wrap table{width:100%;font-size:14px;text-align:center;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+.trace-wrap th,.trace-wrap td{border-bottom:1px solid var(--line);padding:4px 10px}
+.trace-wrap th{background:var(--board);font-weight:550}
+.trace-wrap th:last-child,.trace-wrap td:last-child{background:var(--pale);color:var(--brand)}
+.trace-sum{font-size:23px;padding-bottom:12px;color:var(--brand)}
+#example-lines .polybit.chosen,#example-lines .polybit:hover:enabled{color:var(--brand)}
+#example-lines .polybit:focus-visible{outline:2px solid var(--focus)}
+@media(max-width:960px){
+ :is(#lesson-presets,#d-presets) button{padding:6px 3px;gap:4px}
+ .example-pair{display:block}
+ .example-table{max-width:620px;margin:0 auto 12px}
+ .explanation{min-height:0}
+ .example-det .matrix>span{padding-inline:5px}
+}
+@media(max-width:750px){
+ :is(#lesson-bar,#d-controls){padding:12px}
+ :is(#lesson-presets,#d-presets){gap:5px;width:100%}
+ :is(#lesson-presets,#d-presets) button{flex:1;flex-direction:column;gap:2px;min-width:0;padding:5px 2px;text-align:center}
+ :is(#lesson-presets,#d-presets) button span{font-size:16px}
+ :is(#lesson-presets,#d-presets) button small{font-size:10px}
+ .table-head{font-size:11px}
+ #example-grades button{font-size:16px}
+ #example-grades{max-height:278px}
+ #lesson-def{font-size:18px}
+ .degree-tally{font-size:14px}
+ .lesson-line .math{font-size:18px}
+ .example-det .matrix>span{padding-inline:4px}
+ .reader .readout{gap:8px 6px}
+}
+@media(max-width:480px){
+ .from-box{flex-direction:column;gap:4px;padding:12px}
+ .from-box .arr{transform:rotate(90deg);font-size:20px}
+ .example-det{font-size:18px}
+ #example-grades button{font-size:15px}
+ #lesson-tip,#example-note{font-size:14px}
+ .example-table .hint{font-size:12px}
+ .trace-wrap th,.trace-wrap td{padding:4px 6px;font-size:12px}
+}
+
+@media(max-width:1080px){
+ :is(#lesson-bar,#d-controls){grid-template-columns:minmax(0,1fr)}
+ :is(#lesson-bar,#d-controls) .group{justify-self:end}
+}
+@media(max-width:900px){
+ :is(#lesson-presets,#d-presets){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+#d-bar{background:var(--white);border-bottom:0;padding-bottom:0}
+#det{padding-top:6px}
+.d-example{display:flex;align-items:center;justify-content:center;gap:6px 18px;flex-wrap:wrap;padding:11px 18px;background:var(--pale);border-bottom:1px solid var(--line);font-size:14px;line-height:1.8;color:var(--ink)}
+.d-example .math{font-size:19px;white-space:normal}
+.d-example .small{background:var(--white);border-color:var(--brand);color:var(--brand);font-size:13px;white-space:nowrap}
+.d-example .small:hover:enabled{background:var(--brand);color:var(--white)}
+@media(max-width:600px){
+ .d-example{font-size:13px;padding:10px 12px}
+ .d-example .math{font-size:17px}
+ #det{padding:8px 8px 14px}
+ #d-bar{font-size:13px}
+}
+
+.calculate-row{margin-bottom:14px;gap:8px 16px}
+.chapterstep .calculate-row h3{margin:0}
+#calculate{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:550;line-height:1.5;padding:8px 14px;color:var(--brand);background:var(--pale);border-radius:8px;white-space:nowrap}
+#calculate span{font:italic 16px var(--serif);transition:transform .18s}
+#calculate:hover,#calculate:focus-visible{background:var(--brand);color:var(--white)}
+#calculate:hover span{transform:translateY(2px)}
+@media(max-width:600px){#calculate{margin-left:27px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap navbar">
+    <a class="logo" href="#young" aria-label="Macdonald Lab 先頭へ"><svg viewBox="0 0 36 36" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M1 23h10v10H1zm12 0h10v10H13zM1 11h10v10H1z"/><path fill="var(--q)" d="M25 23h10v10H25zM1 0h10v9H1z"/><path fill="var(--t)" d="M13 11h10v10H13z"/></svg>Macdonald <em>Lab</em></a>
+    <nav><a class="active" href="#young"><i>01</i> Young 図形</a><a href="#module"><i>02</i> 加群</a><a href="#diff"><i>03</i> 偏微分</a></nav>
+    <div class="end"><a class="quiet" href="#refs" aria-label="手引きと文献">手引き</a><button id="theme" class="round" aria-label="配色を切り替える" title="配色を切り替える">◐</button></div>
+  </div>
+</header>
+<main class="wrap">
+<section id="young">
+  <div class="eyebrow"><span>01</span> YOUNG DIAGRAMS</div>
+  <h1>修正 Macdonald 多項式</h1>
+  <p class="intro">Young 図形をドラッグで描いてみよう。格子の各マスは <span class="q"><i>x</i> 次数 <i>a</i></span> と <span class="t"><i>y</i> 次数 <i>b</i></span> をもつ表現で、式の <span class="math"><i class="q">q</i><sup>a</sup><i class="t">t</i><sup>b</sup></span> に対応する。</p>
+  <a id="gh-help" href="#module">Garsia–Haiman module とは？<span>02 ↓</span></a>
+  <div class="plate">
+    <div class="bar">
+      <div class="group"><label for="size">箱の数</label><select id="size" aria-label="箱の数"></select></div>
+      <div id="choices" class="choices" aria-label="同じ箱数の分割"></div>
+      <button id="transpose" class="withIcon"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3M3 10V3h7M17 10v7h-7M3 3l5 5m9 9-5-5"/></svg>転置</button>
+    </div>
+    <div class="twocol figures">
+      <div>
+        <div class="row"><h3><span class="shape-name">Young 図形　</span><span class="math" id="lambda"></span></h3></div>
+        <div id="board" class="board" role="group" aria-label="Young 図形。外へなぞって追加、箱を押すか内へなぞって削除。クリックでも編集できます。"></div>
+        <div class="drawing-tools"><button id="unpaint" class="small" disabled>↶ 戻す</button><button id="restart" class="small">1 箱から</button></div>
+        <div class="hint" id="box-note"></div>
+      </div>
+      <div>
+        <div class="row chart-title"><h3>二重次数</h3><div class="seg" role="group" aria-label="二重次数の表示"><button data-view="module" aria-pressed="true">Garsia–Haiman 加群</button><button data-view="dim" aria-pressed="false">次元</button></div></div>
+        <div id="plot" class="plot" role="group" aria-label="二重次数の格子"></div><div class="row chart-foot"><a id="to-lesson" class="link" href="#module">02　格子の読み方 ↓</a><span>総次元　<span class="math" id="total"></span></span></div>
+        <div class="hint" id="grade-note"></div>
+      </div>
+    </div>
+    <div class="reader" id="read" aria-live="polite"></div>
+    <div class="expansion">
+      <div class="row"><div class="seg" id="basis"><button data-b="s">Schur</button><button data-b="m">単項式</button><button data-b="p">冪和</button><button data-b="uv">X = (u, v)</button></div>
+        <div class="group"><label for="spec">特殊化</label><select id="spec" class="math"><option value="none">一般の q, t</option><option value="q0">q = 0</option><option value="t0">t = 0</option><option value="q1">q = 1</option><option value="t1">t = 1</option><option value="same">q = t</option><option value="both">q = t = 1</option></select></div>
+      </div>
+      <div id="math-pair"><div id="view-formula" class="formula math"></div><div id="formula" class="formula math"></div></div>
+      <div class="row"><div class="quiet" id="formula-note"></div><button id="expand" class="small" hidden>続きを表示</button></div>
+      <div class="row under"><div id="basis-info"></div><button class="link" id="latex">TeX をコピー</button></div>
+      <textarea hidden id="copyfield" readonly aria-label="TeX の出力"></textarea>
+    </div>
+  </div>
+  <div class="walk"><span class="tag">試してみよう</span><span id="first-question"></span></div>
+  <details><summary>初めての方へ　<i>X</i> と <i>x</i> の違い、格子の読み方</summary>
+    <p>空きマスを押せば、その箱から左下まで一度に埋まる。外側の角をつかんで外へ伸ばすこともできる。箱を押すと右上の箱も一緒に消え、「戻す」で一筆前の図形に戻る。</p>
+    <p>整数 <i>n</i> を大きい順の行の長さに分けたものが分割 <i>λ</i>。ここではフランス式で、いちばん長い行が下にある。左下を (0, 0) とし、箱 (u, v) に単項式 <i>x</i><sup>u</sup><i>y</i><sup>v</sup> を書いた。箱の座標と格子の二重次数は別のものだ。この単項式が 02・03 で行列式の列になる。</p>
+    <p><b>大文字の X</b> は対称関数の変数の組。例えば <span class="math">X = (u, v)</span> なら <span class="math">s<sub>2</sub> = u² + uv + v²,　s<sub>11</sub> = uv</span>。横二箱のとき <span class="math">H̃<sub>2</sub> = s<sub>2</sub> + q s<sub>11</sub> = u² + (1 + q)uv + v²</span> となる。小文字 <i>x, y</i> は平面上の座標に使う。</p>
+    <p><b>格子は加群と次元の二通りで読める</b>。係数 [<i>q</i><sup>a</sup><i>t</i><sup>b</sup>] に Schur 関数 <i>s</i><sub>μ</sub> が <i>c</i> 回出たら、既約表現 <i>S</i><sup>μ</sup> が <i>c</i> 個ある。「次元」に切り替えたときの数字は、その重複度に各表現の次元を掛けて足したもの。例えば <i>s</i><sub>21</sub> 一つで次元は 2。全格子の和は常に <i>n</i>! になる。</p>
+    <p>展開の「X = (u, v)」を選ぶと、どの図形も普通の二変数の対称式で見られる。最初は <button class="link" data-example="2">横二箱</button> と <button class="link" data-example="11">縦二箱</button> を比べよう。分割の添字はカンマを省略して書く。例えば 11 は (1,1) の意味。</p>
+  </details>
+  <details id="compare"><summary>同じ箱数の分割を並べて比べる</summary><div id="comptable"></div></details>
+</section>
+
+<section id="module">
+  <div class="eyebrow"><span>02</span> GARSIA–HAIMAN MODULE</div>
+  <h2>Garsia–Haiman 加群</h2>
+  <p class="intro">図形を一つ選んで、行列式の偏微分がどの既約表現を生むか、順に見ていこう。</p>
+  <div class="plate lesson">
+    <div class="bar" id="lesson-bar">
+      <div id="lesson-presets" role="group" aria-label="解説のおすすめの図形"></div>
+      <div class="group"><label for="lesson-shape">全 18 図形</label><select id="lesson-shape"></select></div>
+    </div>
+    <div class="chapterstep">
+      <h3><span>1</span> 箱を一つずつ、行列式の列にする</h3>
+      <div class="from-box">
+        <div class="example-shape math" id="lesson-boxes" role="group" aria-label="箱を選んで列を強調"></div>
+        <span class="arr" aria-hidden="true">⟶</span>
+        <div class="math example-det" id="lesson-det"></div>
+        <div class="col-hint" id="col-hint" aria-live="polite"></div>
+      </div>
+      <div id="lesson-det-text"></div>
+    </div>
+
+    <div class="chapterstep">
+      <div class="row calculate-row">
+        <h3><span>2</span> 微分してできる多項式を、全部集める</h3>
+        <a id="calculate" href="#diff">計算してみよう！<span>03 ↓</span></a>
+      </div>
+      <p>Δ 自身も含め、何回でも偏微分してできる多項式の線形包を取る。これが <b>Garsia–Haiman 加群</b>。点の番号を入れ替えても、微分する変数の番号が変わり、Δ に置換の符号が付くだけなので、空間の中にとどまる。</p>
+      <div id="lesson-def" class="math identity"></div>
+      <p>ここで数えるのは、<b>微分したあとに残った式</b>の <span class="q"><i>x</i> の総次数 <i>a</i></span> と <span class="t"><i>y</i> の総次数 <i>b</i></span>。同じ (<i>a</i>, <i>b</i>) の式をまとめた部分空間が <span class="math" id="lesson-space"></span>。点の番号を入れ替えても次数は変わらないので、これも一つの表現になる。</p>
+      <p id="lesson-tip"></p>
+      <div class="example-pair">
+        <div class="example-table">
+          <div class="table-head"><span>次数</span><span>既約表現</span><span>Schur 項</span><span>次元</span></div>
+          <div id="example-grades" role="group" aria-label="二重次数を選ぶ"></div>
+          <div class="hint">行を選ぶと、微分の例と表現の説明が切り替わります。</div>
+        </div>
+        <div class="explanation" id="example-proof" aria-live="polite"></div>
+      </div>
+      <details id="trace-help">
+        <summary>微分した式から、既約表現の個数をどう求める？</summary>
+        <p>この次数の独立な偏微分を基底に選ぶ。点の番号を置換して、その結果を同じ基底で書き直すと行列ができる。対角成分の和（トレース）がこの表現の指標 χ だ。同じ巡回型の置換はトレースが等しいので、型ごとに一つずつ計算すればよい。</p>
+        <p>調べたい既約表現を選ぼう。その指標と χ を掛け、全置換について平均すると、指標の直交関係から重複度が求まる。</p>
+        <div id="trace-picks" role="group" aria-label="重複度を計算する既約表現"></div>
+        <div id="trace-table"></div>
+      </details>
+    </div>
+    <div class="chapterstep">
+      <h3><span>3</span> 既約表現の名前を Schur 関数に置き換える</h3>
+      <p><span class="math"><i>S</i><sup>μ</sup></span> は分割 μ に対応する既約表現（Specht 加群）。例えば <i>S</i><sup>21</sup> の 21 は分割 (2,1) の略記だ。<b>Frobenius 指標</b> ch は、<span class="math"><i>S</i><sup>μ</sup> <span class="arrow-ch" aria-label="Frobenius 指標"><span>ch</span><span aria-hidden="true">⟶</span></span> <i>s</i><sub>μ</sub>[<i>X</i>]</span> と書き換えて、直和を足し算に変える。各次数に <span class="math"><i class="q">q</i><sup>a</sup><i class="t">t</i><sup>b</sup></span> を付け、表の全行を足してみよう。下の三つの式では、同じ次数が一緒に光る。</p>
+      <div id="example-lines"></div>
+      <p id="example-note"></p>
+      <div class="row">
+        <button class="link" id="example-back">↑ 01 でこの次数を見る</button>
+        <button class="link" id="example-diff">03 でこの式を微分から作る ↓</button>
+      </div>
+    </div>
+    <div class="chapterstep theorem-box">
+      <div class="eyebrow">HAIMAN’S THEOREM</div>
+      <h3>どの Young 図形でも、こうして修正 Macdonald 多項式が得られる。</h3>
+      <p>出発点の図形を λ、分解した先の既約表現の型を μ と書き分けよう。一般の <i>n</i> 箱の分割 λ でも、各箱 (<i>u</i>, <i>v</i>) を列 (<i>xᵢ</i><sup>u</sup><i>yᵢ</i><sup>v</sup>)<sub>i=1,…,n</sub> にして Δ<sub>λ</sub> を作る。すべての偏微分が張る加群 <i>M</i><sub>λ</sub> の二重次数付き Frobenius 指標は、次の式を満たす。</p>
+      <div class="math identity"><span><i>H̃</i><sub>λ</sub>[<i>X</i>; <i class="q">q</i>, <i class="t">t</i>]</span> = <span>∑<sub>a,b ≥ 0</sub> <i class="q">q</i><sup>a</sup><i class="t">t</i><sup>b</sup> ch((<i>M</i><sub>λ</sub>)<sup>a,b</sup>)</span></div>
+      <p>左辺は対称関数の世界で定義した多項式。右辺は行列式を微分し、点の番号を入れ替えて得た表現。両者が一致するから、<b><i>q</i><sup>a</sup><i>t</i><sup>b</sup><i>s</i><sub>μ</sub> の係数は、その次数に含まれる <i>S</i><sup>μ</sup> の個数</b>になる。個数だから、必ず非負整数だ。これで Macdonald の正値性がわかる。</p>
+    </div>
+  </div>
+  <div class="walk"><span class="tag">同じ 5 次元</span><span>分割 (3,1) の <button class="link" data-five="2,0">次数 (2,0)</button> と <button class="link" data-five="1,1">次数 (1,1)</button>。次元だけでは区別できない二つを、01 で既約表現に分けてみよう。</span></div>
+  <details><summary>加群の直和と、次数ごとの次元の式を読み分ける</summary>
+    <p>例えば <span class="math">(<i>q</i> + <i>t</i>)<i>S</i><sup>21</sup></span> は、(1,0) と (0,1) に標準表現を一つずつ置いた直和の略記。<i>q</i> と <i>t</i> は表現をどの次数に置くかを記録している。</p>
+    <p>各既約表現をその次元に置き換えると、二重次数付き Hilbert 級数になる。例えば <i>S</i><sup>21</sup> は 2 次元なので、この部分の寄与は <span class="math">2<i>q</i> + 2<i>t</i></span>。一方、Schur 関数に置き換えたものは <span class="math">(<i>q</i> + <i>t</i>)<i>s</i><sub>21</sub></span> だ。</p>
+  </details>
+  <details><summary>次数を忘れると、なぜ <i>n</i>! が現れる？</summary>
+    <p>二つの次数を忘れると <i>M</i><sub>λ</sub> は対称群の正則表現 ℂ[<i>S</i><sub>n</sub>] になる。置換一つにつき基底が一つなので、全次元は <i>n</i>!。すべての λ でこの次元になるという Garsia と Haiman の予想が <i>n</i>! 予想で、Haiman が証明した。</p>
+    <p>(2,1) の例では <i>q</i> = <i>t</i> = 1 にすると <span class="math"><i>s</i>₃ + 2<i>s</i>₂₁ + <i>s</i>₁₁₁</span>。自明表現と符号表現が一つずつ、標準表現が二つ。次元を取ると 1 + 2 × 2 + 1 = 6 だ。</p>
+  </details>
+</section>
+
+<section id="diff">
+  <div class="eyebrow"><span>03</span> PARTIAL DERIVATIVES</div>
+  <h2>偏微分で係数を取り出す</h2>
+  <p class="intro">行列式 Δ を <span class="q"><i>xᵢ</i></span> で微分すると <span class="q"><i>x</i> 次数</span> が、<span class="t"><i>yᵢ</i></span> で微分すると <span class="t"><i>y</i> 次数</span> が一つ下がる。残った式がどの次数にあり、基底でどう書けるかを見てみよう。</p>
+  <div class="plate">
+    <div class="bar" id="d-controls">
+      <div id="d-presets" role="group" aria-label="偏微分のおすすめの図形"></div>
+      <div class="group"><label for="d-shape">全 18 図形</label><select id="d-shape"></select></div>
+    </div>
+    <div class="bar" id="d-bar"></div>
+    <div id="det"></div>
+    <div id="diff-lab">
+      <div class="d-example" id="d-example"></div>
+      <div class="twocol dgrid">
+        <div>
+          <div class="row"><h3>微分する変数</h3><div class="group"><button id="undo">一つ戻る</button><button id="origin">Δ に戻る</button></div></div>
+          <div id="operators"></div>
+          <div class="math" id="deriv" aria-live="polite"></div>
+          <div id="coords"></div>
+        </div>
+        <div>
+          <div class="row"><h3>二重次数ごとの次元</h3></div>
+          <div id="d-map" role="group" aria-label="二重次数ごとの次元。選ぶと基底を表示"></div>
+        </div>
+      </div>
+      <div class="family">
+        <div class="row"><h3 id="basis-title"></h3><span class="quiet">基底を押すと、その微分を再現</span></div>
+        <div id="d-basis"></div>
+        <div id="d-frob"></div>
+      </div>
+    </div>
+  </div>
+  <div class="walk"><span class="tag">基底で読む</span><span><button class="link" id="challenge">λ = (2,1) を表示</button>。Δ を <i>x</i>₃ で微分すると、次数 (0,1) の基底で <span class="math">−<i>B</i>₁ − <i>B</i>₂</span> と書ける。</span></div>
+  <details><summary>三つの偏微分の和が 0 になる理由</summary>
+    <p>(2,1) の Δ は三角形の符号付き面積の 2 倍。三つの点の <i>x</i> 座標に同じ定数を足しても、面積は変わらない。この平行移動を微分すると、三つの <i>x</i> 偏微分の和が 0 になる。<i>y</i> についても同様だ。<a class="link" href="#module" id="lesson-triangle">02 で三箱の例を見る ↑</a></p>
+  </details>
+</section>
+
+<section id="refs">
+  <h2>手引きと文献</h2>
+  <p>まず <button class="link" data-example="21">L 字形の三箱</button> を選び、二重次数 (1,0) の表示を「加群」と「次元」で切り替えよう。<a class="link" href="#module">02 の表</a> で対応を見たら、<a class="link" href="#diff">03 の偏微分</a> で標準表現を手で作れる。</p>
+  <p>01 と 03 は図形を共有する。03 では 1〜5 箱の全 18 分割を選べる。ページを開いている間は、図形を切り替えても途中の微分に戻れる。01 で 6〜8 箱にすると、03 には行列式だけが表示される。02 では図形を独立に選べる。01 の「Garsia–Haiman module とは？」と「格子の読み方」からは 5 箱までの図形と選択した次数を引き継ぐ。02 の下のリンクから 01・03 に同じ例を読み込める。</p>
+  <p>01 の特殊化は二つの展開式に作用する。格子と選択中の次数の説明は常に一般の <i>q,t</i> で表示する。基底の切り替えは修正 Macdonald 多項式の式だけに作用する。</p>
+  <p>1〜8 箱の全 66 分割に対応。Haglund–Haiman–Loehr の公式で標準充填を数え、単項式展開から Schur・冪和展開へ変換する。02 は独立に微分空間の基底を求め、置換のトレースから既約分解を計算する。行列式の偏微分と独立性の計算は 5 箱まで。</p>
+  <ol>
+    <li>J. Haglund, M. Haiman, N. Loehr, <em>A combinatorial formula for Macdonald polynomials</em>, Theorem 2.2.　arXiv:math/0409538</li>
+    <li>A. M. Garsia, M. Haiman, <em>A graded representation model for Macdonald’s polynomials</em>, PNAS 90 (1993), 3607–3610.</li>
+    <li>M. Haiman, <em>Hilbert schemes, polygraphs and the Macdonald positivity conjecture</em>, §2.2.　arXiv:math/0010246</li>
+    <li>画面構成の参考　Moving Maths, <em>Hilbert schemes of points</em>（moving-maths.github.io）</li>
+  </ol>
+  <div class="row"><span class="quiet">Macdonald Lab　·　計算はすべてブラウザ内で行います。</span><a class="link" href="#young">先頭へ ↑</a></div>
+</section>
+</main>
+<noscript>実験には JavaScript が必要です。ブラウザで HTML ファイルを開いてください。</noscript>
+<script>/* Modified Macdonald polynomials, computed on first access, n = 1..8.
+   HHL Thm. 2.2 https://arxiv.org/abs/math/0409538
+   Characteristic map conventions: s, m as usual; p represents z_rho [p_rho].
+   Every coefficient is an integer in a sparse [q exponent,t exponent,value] list. */
+(function(){
+  'use strict';
+  const db=window.MAC_DATA={max:8,parts:{},dims:{},z:{},data:{}};
+  const fac=[1]; for(let i=1;i<=db.max;i++)fac.push(i*fac[i-1]);
+  function* partitions(n,cap=n,prefix=''){
+    if(!n)yield prefix;
+    for(let i=Math.min(n,cap);i>0;i--)yield*partitions(n-i,i,prefix+i);
+  }
+  const toParts=key=>Array.from(key,Number);
+  const canonical=x=>x.filter(Boolean).sort((a,b)=>b-a).join('');
+  // Signed Jacobi-Trudi expansion in the complete homogeneous basis.
+  function jt(key){
+    const row=toParts(key), term=[], out={};
+    function rec(i,used,sign){
+      if(i===row.length){
+        const a=canonical(term);out[a]=(out[a]||0)+sign;
+        return;
+      }
+      let parity=sign;
+      for(let col=0;col<row.length;col++){
+        if(used&(1<<col))continue;
+        const a=row[i]+col-i;
+        if(a>=0){term[i]=a;rec(i+1,used|(1<<col),parity)}
+        parity=-parity;
+      }
+    }
+    rec(0,0,1);
+    return Object.entries(out).filter(pair=>pair[1]);
+  }
+  // [m_alpha] p_rho
+  const powers=new Map();
+  function power(rho,alpha){
+    if(!rho)return +!alpha;
+    if(rho.length<alpha.length)return 0;
+    const id=rho+'/'+alpha;
+    if(powers.has(id))return powers.get(id);
+    let v=0;
+    const a=toParts(alpha),r=+rho[0];
+    for(let i=0;i<a.length&&a[i]>=r;i++){
+      a[i]-=r;v+=power(rho.slice(1),canonical(a));a[i]+=r;
+    }
+    powers.set(id,v);
+    return v;
+  }
+  const transforms={};
+  function matrix(n){
+    if(transforms[n])return transforms[n];
+    const basis=db.parts[n],s={},p={},cuts={};
+    for(const key of basis){
+      s[key]=jt(key);
+      const cut=toParts(key).slice(0,-1);
+      let j=0,bits=0;
+      for(const a of cut){j+=a;bits|=1<<(j-1)}
+      cuts[key]=bits;
+    }
+    for(const rho of basis){
+      p[rho]=basis.map(key=>[key,s[key].reduce((sum,[a,c])=>sum+c*power(rho,a),0)]).filter(pair=>pair[1]);
+    }
+    return transforms[n]={s,p,cuts};
+  }
+  // Irreducible S_n character at cycle type rho, via [s_mu] p_rho.
+  db.character=function(mu,rho){
+    const n=typeof mu==='string' && toParts(mu).reduce((a,b)=>a+b,0);
+    if(!db.parts[n]?.includes(mu)||!db.parts[n].includes(rho))
+      throw new RangeError('Expected two partitions of the same size');
+    return matrix(n).p[rho].find(([key])=>key===mu)?.[1]??0;
+  };
+  function calc(key,n){
+    const mu=toParts(key),columns=[],cells=[],below=[],pairs=[],basis=db.parts[n];
+    const {s,p,cuts}=matrix(n);
+    let Q=0,T=0;
+    for(let r=0;r<mu.length;r++){
+      Q+=mu[r]*(mu[r]-1)/2;T+=r*mu[r];
+      for(let c=0;c<mu[r];c++)columns[c]=(columns[c]||0)+1;
+    }
+    // Standard words in French reading order, top row to bottom.
+    for(let r=mu.length-1;r>=0;r--)for(let c=0;c<mu[r];c++)cells.push([r,c]);
+    for(let i=0;i<n;i++){
+      const [r,c]=cells[i];
+      if(r)below.push(i, i+mu[r],mu[r]-1-c,columns[c]-r);
+      for(let j=i+1;j<n;j++){
+        const [h,k]=cells[j];
+        if(h===r||(h===r-1&&k<c))pairs.push(i,j);
+      }
+    }
+    const stride=Q+1,size=stride*(T+1),masks=1<<(n-1);
+    const count=new Int32Array(masks*size),w=new Uint8Array(n),pos=new Uint8Array(n);
+    function fill(i,used){
+      if(i<n){
+        for(let a=0;a<n;a++)if(!(used&(1<<a))){
+          w[i]=a;pos[a]=i;fill(i+1,used|(1<<a));
+        }
+        return;
+      }
+      let inv=0,maj=0,mask=0;
+      for(let j=0;j<pairs.length;j+=2)if(w[pairs[j]]>w[pairs[j+1]])inv++;
+      for(let j=0;j<below.length;j+=4)if(w[below[j]]>w[below[j+1]]){
+        inv-=below[j+2];maj+=below[j+3];
+      }
+      for(let a=1;a<n;a++)if(pos[a-1]>pos[a])mask|=1<<(a-1);
+      count[mask*size+inv+stride*maj]++;
+    }
+    fill(0,0);
+    // Destandardization via subset sums on the inverse descent set.
+    for(let d=size;d<count.length;d*=2){
+      for(let j=d;j<count.length;j+=d*2)for(let k=j;k<j+d;k++)count[k]+=count[k-d];
+    }
+    const mon={},schur={},res={s:{},m:{},p:{}};
+    function sparse(arr){
+      const terms=[];
+      for(let i=0;i<arr.length;i++)if(arr[i])terms.push([i%stride,Math.floor(i/stride),arr[i]]);
+      return terms.sort((a,b)=>a[0]+a[1]-b[0]-b[1]||b[0]-a[0]);
+    }
+    function combine(row,polys){
+      const out=new Int32Array(size);
+      for(const [id,c] of row){
+        const v=polys[id];
+        for(let i=0;i<size;i++)out[i]+=v[i]*c;
+      }
+      return out;
+    }
+    for(const a of basis){
+      mon[a]=count.subarray(cuts[a]*size,(cuts[a]+1)*size);
+      res.m[a]=sparse(mon[a]);
+    }
+    for(const a of basis){
+      schur[a]=combine(s[a],mon);res.s[a]=sparse(schur[a]);
+    }
+    for(const a of basis)res.p[a]=sparse(combine(p[a],schur));
+    res.dim=res.m['1'.repeat(n)];
+    return res;
+  }
+  for(let n=1;n<=db.max;n++){
+    db.parts[n]=Array.from(partitions(n));
+    for(const key of db.parts[n]){
+      const rows=toParts(key),multiplicities={};
+      let z=1,hooks=1;
+      rows.forEach((width,r)=>{
+        multiplicities[width]=(multiplicities[width]||0)+1;
+        z*=width*multiplicities[width];
+        for(let c=0;c<width;c++)hooks*=width-c+rows.slice(r+1).filter(x=>x>c).length;
+      });
+      db.dims[key]=fac[n]/hooks;db.z[key]=z;
+      let memo;
+      Object.defineProperty(db.data,key,{enumerable:true,get:()=>memo||(memo=calc(key,n))});
+    }
+  }
+})();
+</script>
+<script>/*
+ * Derivatives of the Garsia–Haiman alternant for 1 <= |mu| <= 5.
+ * https://arxiv.org/pdf/math/0010246#page=6 (Haiman, §2.2).
+ * The horizontal coordinate here is x (q), the vertical one is y (t).
+ * This swaps Haiman's variable names. Boxes run left to right, bottom up.
+ */
+window.GH = (function create() {
+  'use strict';
+  const limit = 5;
+  let rows, n, stack, spaces;
+
+  function determinant(parts) {
+    const cells = parts.flatMap((m, y) => Array.from({length: m}, (_, x) => [x, y]));
+    const terms = [], x = [], y = [];
+    function expand(remaining, sign) {
+      if (!remaining.length) {
+        terms.push({c: sign, x: x.slice(), y: y.slice()});
+        return;
+      }
+      remaining.forEach(([a, b], j) => {
+        x.push(a);
+        y.push(b);
+        expand(remaining.filter((_, i) => i !== j), j % 2 ? -sign : sign);
+        x.pop();
+        y.pop();
+      });
+    }
+    expand(cells, 1);
+    return {terms, history: [],
+      dx: cells.reduce((s, p) => s + p[0], 0),
+      dy: cells.reduce((s, p) => s + p[1], 0)};
+  }
+
+  function derivative(poly, axis, index) {
+    if ((axis !== 'x' && axis !== 'y') || !Number.isInteger(index) || index < 1 || index > n)
+      throw new RangeError('Expected x or y and an index from 1 to n');
+    const terms = [];
+    // On surviving terms subtraction of a fixed exponent is injective.
+    // For five boxes all coefficients are bounded by 0!1!2!3!4! = 288.
+    for (const t of poly.terms) {
+      const exponent = t[axis][index - 1];
+      if (!exponent) continue;
+      const next = {c: t.c * exponent, x: t.x, y: t.y};
+      next[axis] = t[axis].slice();
+      next[axis][index - 1]--;
+      terms.push(next);
+    }
+    return {terms,
+      dx: Math.max(0, poly.dx - (axis === 'x' ? 1 : 0)),
+      dy: Math.max(0, poly.dy - (axis === 'y' ? 1 : 0)),
+      history: [...poly.history, {axis, index}]};
+  }
+
+  function snapshot(p) {
+    return {dx: p.dx, dy: p.dy, history: p.history.map(op => ({...op})),
+      terms: p.terms.map(t => ({c: t.c, x: t.x.slice(), y: t.y.slice()}))};
+  }
+  function state() {
+    if (!stack) throw new Error('Call GH.start(rows) first');
+    const p = stack[stack.length - 1];
+    return {...snapshot(p), rows: rows.slice(), n, zero: !p.terms.length,
+      maxX: stack[0].dx, maxY: stack[0].dy};
+  }
+  function start(parts) {
+    if (!Array.isArray(parts) || !parts.length ||
+        !Array.from(parts).every((d, i) => Number.isInteger(d) && d > 0 && (!i || d <= parts[i-1])) ||
+        parts.reduce((a,b) => a+b, 0) > limit)
+      throw new RangeError('Expected a partition with 1–5 boxes in decreasing row lengths');
+    rows = parts.slice();
+    n = rows.reduce((a,b) => a+b, 0);
+    stack = [determinant(rows)];
+    spaces = null;
+    return state();
+  }
+  function step(axis, index) {
+    stack.push(derivative(stack[stack.length - 1], axis, index));
+    return state();
+  }
+  function undo() {
+    if (stack.length > 1) stack.pop();
+    return state();
+  }
+
+  function abs(a) { return a < 0n ? -a : a; }
+  function gcd(a, b) {
+    a = abs(a);
+    b = abs(b);
+    while (b) [a, b] = [b, a % b];
+    return a;
+  }
+  // Fraction-free sparse reduction. 'weights' records each reduced row
+  // as an integer combination of the original independent derivatives
+  // followed by the new candidate. All public polynomials stay unscaled.
+  function reduce(p, pivots) {
+    const row = new Map();
+    for (const t of p.terms) row.set(t.x.join('') + t.y.join(''), BigInt(t.c));
+    const weights = new Array(pivots.length).fill(0n);
+    weights.push(1n);
+    for (const pivot of pivots) {
+      const b = row.get(pivot.key);
+      if (!b) continue;
+      const a = pivot.row.get(pivot.key);
+      const g = gcd(a, b), m = a / g, l = b / g;
+      if (m !== 1n) {
+        for (const [k, c] of row) row.set(k, m*c);
+        for (let i = 0; i < weights.length; ++i) weights[i] *= m;
+      }
+      for (const [k, c] of pivot.row) {
+        const z = (row.get(k) || 0n) - l*c;
+        if (z) row.set(k, z);
+        else row.delete(k);
+      }
+      pivot.weights.forEach((c, i) => { weights[i] -= l*c; });
+    }
+    let key;
+    for (const [k, c] of row) {
+      if (key === undefined || abs(c) < abs(row.get(key))) key = k;
+      if (abs(c) === 1n) break;
+    }
+    return {key, row, weights};
+  }
+  function insert(groups, p) {
+    if (!p.terms.length) return false;
+    const k = p.dx + ',' + p.dy;
+    let group = groups.get(k);
+    if (!group) {
+      group = {dx: p.dx, dy: p.dy, polys: [], pivots: []};
+      groups.set(k, group);
+    }
+    const pivot = reduce(p, group.pivots);
+    if (!pivot.row.size) return false;
+    group.pivots.push(pivot);
+    group.polys.push(p);
+    return true;
+  }
+  // Derivatives of a spanning set span the next layer, by linearity.
+  // Only independent parents need to contribute children.
+  function generate() {
+    if (spaces) return;
+    spaces = new Map();
+    const queue = [stack[0]];
+    insert(spaces, queue[0]);
+    for (let i = 0; i < queue.length; i++) {
+      const p = queue[i];
+      for (const axis of ['x','y']) {
+        if (!p['d' + axis]) continue;
+        for (let j = 1; j <= n; j++) {
+          const child = derivative(p, axis, j);
+          if (insert(spaces, child)) queue.push(child);
+        }
+      }
+    }
+  }
+  function groupAt(dx, dy) {
+    if (!Number.isInteger(dx) || !Number.isInteger(dy)) return undefined;
+    generate();
+    return spaces.get(dx + ',' + dy);
+  }
+  function dimensions() {
+    generate();
+    return [...spaces.values()].map(g => ({dx:g.dx, dy:g.dy, dim:g.polys.length}))
+      .sort((a,b) => b.dy - a.dy || a.dx - b.dx);
+  }
+  function basis(dx, dy) {
+    const group = groupAt(dx, dy);
+    return group ? group.polys.map(snapshot) : [];
+  }
+  // Relabel the variables of each basis polynomial, then take the
+  // corresponding diagonal coordinate. This never changes the active path.
+  function trace(dx, dy, cycleKey) {
+    if (!stack) throw new Error('Call GH.start(rows) first');
+    if (typeof cycleKey !== 'string' || !/^[1-5]+$/.test(cycleKey))
+      throw new RangeError('Expected a cycle type such as 211');
+    const cycles = Array.from(cycleKey, Number);
+    if (cycles.reduce((a,b) => a+b, 0) !== n ||
+        cycles.some((size,i) => i && cycles[i-1] < size))
+      throw new RangeError('Expected a partition of ' + n);
+    const group = groupAt(dx, dy);
+    if (!group) return 0;
+    if (cycles.length === n) return group.polys.length;
+    const perm = [];
+    for (const size of cycles) {
+      const start = perm.length;
+      for (let i=0; i<size; ++i) perm.push(start + (i+1)%size);
+    }
+    let num=0n, den=1n;
+    group.polys.forEach((poly,i) => {
+      const terms = poly.terms.map(({c,x,y}) =>
+        ({c, x: perm.map(j => x[j]), y: perm.map(j => y[j])}));
+      const {row, weights} = reduce({terms}, group.pivots);
+      if (row.size) throw new Error('Incomplete derivative basis');
+      const scale = weights.pop();
+      num = num*scale - weights[i]*den;
+      den *= scale;
+    });
+    if (num % den) throw new Error('Non-integral symmetric group character');
+    return Number(num / den);
+  }
+  function pick(dx, dy, i) {
+    const group = groupAt(dx, dy);
+    if (!group || !Number.isInteger(i) || i < 0 || i >= group.polys.length)
+      throw new RangeError('No such basis element');
+    stack.length = 1;
+    for (const {axis, index} of group.polys[i].history)
+      stack.push(derivative(stack[stack.length - 1], axis, index));
+    return state();
+  }
+  function coordinates() {
+    const p = stack[stack.length - 1];
+    if (!p.terms.length) return [];
+    const {row, weights} = reduce(p, groupAt(p.dx,p.dy).pivots);
+    if (row.size) throw new Error('Incomplete derivative basis');
+    const scale = weights.pop();
+    return weights.map(c => {
+      const g = gcd(c,scale) * (scale < 0n ? -1n : 1n);
+      const num = Number(-c/g), den = Number(scale/g);
+      if (!Number.isSafeInteger(num) || !Number.isSafeInteger(den))
+        throw new RangeError('Coordinate exceeds safe integer range');
+      return {num,den};
+    });
+  }
+  function span(list) {
+    const groups = new Map(), independent = [];
+    list.forEach((entry, i) => {
+      const path = Array.isArray(entry) ? entry : entry.history;
+      const p = path.reduce((v, op) => derivative(v, op.axis, op.index), stack[0]);
+      if (insert(groups, p)) independent.push(i);
+    });
+    return {rank: independent.length, independent};
+  }
+  return Object.freeze({create, limit, start, step, undo, state, dimensions, basis, trace, pick, coordinates, span});
+})();
+</script>
+<script>'use strict';
+(()=>{
+const $=id=>document.getElementById(id),all=sel=>Array.from(document.querySelectorAll(sel));
+const db=window.MAC_DATA, seq=n=>Array.from({length:n},(_,i)=>i),sum=x=>x.reduce((a,b)=>a+b,0);
+const facts=[1,1,2,6,24,120,720,5040,40320],rows=k=>Array.from(k,Number),N=k=>sum(rows(k)),label=k=>'('+Array.from(k).join(',')+')';
+const math=s=>'<span class="math">'+s+'</span>',vname=(s,c='')=>'<i class="'+c+'">'+s+'</i>';
+const sub=n=>'<sub>'+n+'</sub>',pow=(s,n)=>n===0?'':n===1?s:s+'<sup>'+n+'</sup>';
+const xy=(x,y,i='')=>pow('<i>x</i>'+i,x)+pow('<i>y</i>'+i,y)||'1',qt=(x,y)=>pow(vname('q','q'),x)+pow(vname('t','t'),y)||'1';
+function xyPlain(x,y){const sup='  ²³⁴⁵⁶⁷⁸';return (x?'x'+(x>1?sup[x]:''):'')+(y?'y'+(y>1?sup[y]:''):'')||'1'}
+const opts=arr=>arr.map(v=>'<option value="'+v+'">'+v+'</option>').join('');
+const tilde=k=>'<i>H̃</i>'+sub(k),sch=(k,b='s')=>'<i>'+b+'</i>'+sub(k);
+const clamp=(i,l,h)=>Math.min(h,Math.max(l,i)),neg='−';
+const html=(id,content)=>$(id).innerHTML=content;
+let view='module',key='21',mode='s',spec='none',active=[1,0],expanded=false,lastPlot={},flash='';
+const motion=()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function scrollToSection(id){$(id).scrollIntoView({behavior:motion()?'smooth':'instant',block:'start'})}
+function transpose(k){const r=rows(k);return seq(r[0]).map(i=>r.filter(j=>j>i).length).join('')}
+function mini(k){
+ const r=rows(k),u=Math.min(9,30/Math.max(r[0],r.length));
+ return '<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><g transform="translate('+((30-r[0]*u)/2)+' '+((30-r.length*u)/2)+')" fill="currentColor">'+r.map((w,i)=>seq(w).map(j=>'<rect x="'+(j*u)+'" y="'+((r.length-i-1)*u)+'" width="'+(u-1)+'" height="'+(u-1)+'" rx=".7"/>').join('')).join('')+'</g></svg>';
+}
+function change(k,from='edit',force=false){
+ if(!db.data[k])return;
+ const different=k!==key;
+ if(different||force){
+   const old=key;
+   if(different&&from!=='unpaint'){undoShapes.push(key);if(undoShapes.length>60)undoShapes.shift()}
+   if(different&&N(old)<=GH.limit){
+    sessions.set(old,GH.state().history);
+   }
+   key=k;
+   if(from==='flip')active=active?[active[1],active[0]]:null;
+   else active=key==='31'?[2,0]:rows(key)[0]>1?[1,0]:N(key)>1?[0,1]:[0,0];
+   expanded=false;
+   if(different)restoreDeriv();
+   renderYoung();
+   showDeriv();
+   if(old===k&&from==='flip')html('box-note','この図形は転置しても同じ。格子は対角線に対称。');
+ }
+}
+function renderYoung(){
+ let n=N(key);
+ $('size').value=n;
+ html('choices',db.parts[n].map(k=>'<button class="choice" aria-label="分割 '+label(k)+'" title="'+label(k)+'" data-shape="'+k+'" aria-pressed="'+(k===key)+'">'+mini(k)+'</button>').join(''));
+ html('lambda','<i>λ</i> = '+label(key));
+ html('total',n+'! = '+facts[n].toLocaleString('en-US'));
+ drawBoard();drawPlot();formula();centerDegree();compare();
+ const current=all('.choice').find(el=>el.dataset.shape===key);
+ if(current)$('choices').scrollLeft=current.offsetLeft-$('choices').clientWidth/2;
+ if(key==='31'){
+  html('first-question','どちらも 5 次元。<button class="link" data-five="2,0">次数 (2,0)</button> と <button class="link" data-five="1,1">次数 (1,1)</button> を選んで、加群の分解を比べよう。');return;
+ }
+ html('first-question',n===3?'同じ三箱でも <button class="link" data-example="3">横一列</button> と <button class="link" data-example="21">L 字形</button> で格子が変わる。<button class="link" data-five="2,0">四箱で同じ 5 次元の二つの表現を比べる →</button>':'<button class="link" data-flip="yes">転置する</button> と、式の <i>q</i> と <i>t</i> はどうなる？　さらに <button class="link" data-spec="both">両方を 1 にする</button> と、どの図形でも同じになる。');
+}
+// The same plane stays under the pointer throughout a stroke. Every visited
+// box adds its southwest closure, or removes its northeast closure.
+let boardFrame, stroke=null, undoShapes=[];
+const board=$('board');
+function editCell(k,x,y,erase){
+ const r=rows(k);
+ if(x<0||y<0||x>=db.max||y>=db.max)return k;
+ if(erase){
+  for(let j=y;j<r.length;j++)r[j]=Math.min(r[j],x);
+  return r.filter(Boolean).join('')||'1';
+ }
+ for(let j=0;j<=y;j++)r[j]=Math.max(x+1,r[j]||0);
+ return sum(r)>db.max?null:r.join('');
+}
+function drawBoard(k=key){
+ const r=rows(k),n=N(k),W=board.clientWidth,H=board.clientHeight;
+ const base=stroke?.frame;
+ const visibleRows=Math.min(8,Math.max(4,r.length+Number(!base&&n<8),base?.h||0));
+ const visibleCols=Math.min(8,Math.max(5,r[0]+Number(!base&&n<8),base?.w||0));
+ const step=Math.floor(Math.min((W-30)/visibleCols,(H-22)/visibleRows,base?.step||66));
+ const w=Math.min(8,Math.max(visibleCols,Math.floor((W-30)/step))),h=visibleRows;
+ const left=Math.round((W-w*step)/2),bottom=Math.round((H-h*step)/2)-5;
+ const u=step-3,f=clamp(u*.42,11,25);
+ boardFrame={w,h,left,bottom,step};
+ let s='<div class="boxes" style="position:absolute;left:'+left+'px;bottom:'+bottom+'px;grid-template-columns:repeat('+w+','+u+'px);grid-template-rows:repeat('+h+','+u+'px);--f:'+f+'px;--cap:'+clamp(u*.26,9,17)+'px">';
+ for(let j=h-1;j>=0;j--)for(let i=0;i<w;i++){
+   if((i+1)*(j+1)>db.max)continue;
+   const filled=(r[j]||0)>i,possible=editCell(k,i,j,filled);
+   const v=xy(i,j);
+   const id=i+','+j,corner=possible&&Math.abs(N(possible)-n)===1;
+   const title='('+id+') '+(!possible?'上限は 8 箱':possible===k?'ここから描く':(filled?'削除':'追加')+' → '+label(possible))+(filled?'　'+xyPlain(i,j):'');
+   const cls=filled?'cell':!possible?'limit':corner?'add':'blank';
+   s+='<button class="'+cls+(u<42?' tiny':'')+'" style="grid-area:'+(h-j)+' / '+(i+1)+'" data-cell="'+id+'" aria-label="'+title+'"'+(!possible||possible===k?' aria-disabled="true" tabindex="-1"':'')+'>'+(filled?'<span>'+v+'</span>':corner?'＋':'')+'</button>';
+ }
+ html('board',s+'<span class="ax q x">x</span><span class="ax t y">y</span></div>');
+ $('unpaint').disabled=!undoShapes.length;
+ $('restart').disabled=k==='1';
+ boardNote(k);
+}
+function boardNote(k){
+ html('box-note',N(k)===8?'8 箱まで。箱をなぞって消せます。':'外へなぞって追加 · 箱を押すか内へなぞって削除');
+}
+function previewBoard(){
+ const s=stroke;
+ if(!s||s.drawn===s.k)return;
+ s.drawn=s.k;
+ drawBoard(s.k);
+ $('size').value=N(s.k);html('lambda','<i>λ</i> = '+label(s.k));
+ // Paint the grid without recomputing the other two labs until release.
+ drawPlot(s.k);
+ html('total',N(s.k)+'! = '+facts[N(s.k)].toLocaleString('en-US'));
+ html('read','<span>描画中　'+N(s.k)+' / 8 箱　·　指を離して確定</span>');
+ html('box-note',s.blocked?'8 箱まで。ほかのマスをなぞってください。':s.erase?'消す　↗　右上の箱も一緒に消えます。':'描く　↙　左下の箱も一緒に埋まります。');
+}
+function visit(x,y){
+ const s=stroke;
+ if(s.last===x+','+y)return;
+ s.last=x+','+y;
+ // A corner is also a handle. Decide the direction on first movement.
+ if(s.pending){
+  const [i,j]=s.pending;
+  if(x===i&&y===j)return;
+  s.erase=(rows(key)[y]||0)>x;
+  if(s.erase)s.k=editCell(key,i,j,true);
+  s.pending=null;
+ }
+ const next=editCell(s.k,x,y,s.erase);
+ s.blocked=!next;
+ if(!next){html('box-note','8 箱まで。ほかのマスをなぞってください。');return}
+ if(s.k!==next){
+   s.k=next;
+   if(!s.tick)s.tick=requestAnimationFrame(()=>{s.tick=0;if(stroke===s)previewBoard()});
+ }
+}
+function traverse(ev){
+ const s=stroke,f=s.frame;
+ const x=clamp((ev.clientX-s.left)/f.step,0,7.99),y=clamp((s.bottom-ev.clientY)/f.step,0,7.99);
+ // Fill gaps between pointer events, even on a quick swipe.
+ const steps=Math.ceil(Math.max(Math.abs(x-s.x),Math.abs(y-s.y))*3)||1;
+ for(let i=1;i<=steps;i++)visit(Math.floor(s.x+(x-s.x)*i/steps),Math.floor(s.y+(y-s.y)*i/steps));
+ s.x=x;s.y=y;
+}
+function finishStroke(ev,cancel=false){
+ const s=stroke;if(!s||s.id!==ev.pointerId)return;
+ if(!cancel){
+  traverse(ev);
+  if(s.pending)s.k=editCell(key,...s.pending,true);
+ }
+ cancelAnimationFrame(s.tick);stroke=null;
+ board.classList.remove('painting');
+ if(!cancel&&s.k!==key)change(s.k,'paint');
+ else if(s.drawn!==key)renderYoung();
+ else {drawBoard();if(s.blocked)html('box-note','上限は 8 箱。箱をなぞると消せます。')}
+}
+board.addEventListener('pointerdown',ev=>{
+ if(stroke||ev.button!==0)return;
+ const f=boardFrame,rect=board.getBoundingClientRect(),left=rect.left+f.left,bottom=rect.bottom-f.bottom;
+ const x=(ev.clientX-left)/f.step,y=(bottom-ev.clientY)/f.step,i=Math.floor(x),j=Math.floor(y);
+ if(i<0||j<0||i>=f.w||j>=f.h||(i+1)*(j+1)>8)return;
+ ev.preventDefault();board.setPointerCapture(ev.pointerId);
+ const erase=(i||j)?(rows(key)[j]||0)>i:false;
+ stroke={id:ev.pointerId,frame:f,k:key,drawn:key,x,y,left,bottom,erase,pending:erase?[i,j]:null};
+ board.classList.add('painting');clearPreview();
+ visit(i,j);
+});
+function clearPreview(){
+ for(const el of board.querySelectorAll('[data-cell]')){
+  el.classList.remove('will-add');el.classList.remove('will-cut');
+ }
+}
+function hoverCell(el){
+ if(stroke)return;
+ clearPreview();boardNote(key);
+ if(!el)return;
+ const [i,j]=el.dataset.cell.split(',').map(Number),r=rows(key),inside=(r[j]||0)>i;
+ const next=editCell(key,i,j,inside);
+ if(!next){html('box-note','ここまで埋めると 8 箱を超えます。');return}
+ if(next===key)return;
+ const nr=rows(next);
+ for(const b of board.querySelectorAll('[data-cell]')){
+  const [x,y]=b.dataset.cell.split(',').map(Number);
+  if(((nr[y]||0)>x)!==((r[y]||0)>x))b.classList.add(inside?'will-cut':'will-add');
+ }
+ html('box-note',(inside?'− ':'＋ ')+Math.abs(N(next)-N(key))+' 箱　→　'+label(next));
+}
+board.addEventListener('pointerover',ev=>{if(ev.pointerType!=='touch')hoverCell(ev.target.closest('[data-cell]'))});
+board.addEventListener('pointerleave',()=>hoverCell(null));
+board.addEventListener('pointermove',ev=>{if(stroke?.id===ev.pointerId)traverse(ev)});
+board.addEventListener('pointerup',ev=>finishStroke(ev));
+board.addEventListener('pointercancel',ev=>finishStroke(ev,true));
+board.addEventListener('lostpointercapture',ev=>finishStroke(ev,true));
+board.addEventListener('keydown',ev=>{
+ if(ev.key==='Escape'&&stroke){finishStroke({pointerId:stroke.id},true);ev.preventDefault()}
+});
+board.addEventListener('click',ev=>{
+ // Pointer strokes already committed on pointerup. Keep keyboard activation.
+ const el=ev.target.closest('[data-cell]');if(!el||ev.detail)return;
+ const [x,y]=el.dataset.cell.split(',').map(Number);
+ const next=editCell(key,x,y,(rows(key)[y]||0)>x);
+ if(next&&next!==key){
+  change(next,'paint');
+  const cells=Array.from(board.querySelectorAll('[data-cell]')).filter(b=>b.tabIndex===0);
+  (cells.find(b=>b.dataset.cell===x+','+y)||cells[0])?.focus();
+ }
+});
+$('restart').onclick=()=>{if(key!=='1')change('1','paint')};
+$('unpaint').onclick=()=>{if(undoShapes.length)change(undoShapes.pop(),'unpaint',true)};
+const specht=(mu,c=1)=>(c>1?c:'')+'<i>S</i><sup>'+mu+'</sup>';
+const modName=(k,degree='')=>{
+ const m='<i>M</i>'+sub(k);
+ return degree?'<span class="piece">('+m+')<sup>'+degree+'</sup></span>':m;
+};
+const chArrow='<span class="arrow-ch" aria-label="Frobenius 指標"><span>ch</span><span aria-hidden="true">⟶</span></span>';
+const cellsOf=k=>rows(k).flatMap((w,j)=>seq(w).map(i=>[i,j]));
+function drawPlot(k=key){
+ const plot=$('plot'),w=plot.clientWidth,h=plot.clientHeight,mod=view==='module';
+ const vals=db.data[k].dim,mx=Math.max(...vals.map(v=>v[0])),my=Math.max(...vals.map(v=>v[1])),max=Math.max(...vals.map(v=>v[2]));
+ const swap=(!mx&&my>=5)||(my>mx&&my>=9),M=swap?my:mx,L=swap?mx:my;
+ const gap=clamp(Math.min((w-59)/(M+1),(h-50)/(L+1)),37,88);
+ const gx=mod?clamp((w-58)/(M+1),N(k)>=6?94:77,126):gap;
+ const gy=mod?clamp((h-48)/(L+1),60,91):gap;
+ const width=Math.max(w,Math.ceil((M+1)*gx)+56),height=Math.max(h,Math.ceil((L+1)*gy)+47);
+ const X=i=>Math.round(width/2+(i-M/2)*gx),Y=j=>Math.round(height/2-(j-L/2)*gy)-2;
+ const x0=X(0)-gx*.5,y0=Y(0)+gy*.5,x1=X(M)+gx*.5,y1=Y(L)-gy*.5;
+ const path=(d,c,dashed=false)=>'<path d="'+d+'" stroke="var(--'+c+')" fill="none" '+(dashed?'stroke-dasharray="3 4"':'')+'/>';
+ const tx=(x,y,v,c='')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central"'+(c?' class="axis" style="fill:var(--'+c+')"':'')+'>'+v+'</text>';
+ let svg='<svg width="'+width+'" height="'+height+'" aria-hidden="true">';
+ for(let i=0;i<=M;i++)svg+=path('M'+X(i)+' '+y0+' V'+y1,'line',true)+tx(X(i),y0+14,i);
+ for(let j=0;j<=L;j++)svg+=path('M'+x0+' '+Y(j)+' H'+x1,'line',true)+tx(x0-14,Y(j),j);
+ const xname=swap?'t':'q',yname=swap?'q':'t';
+ svg+=path('M'+x0+' '+y1+'v'+(y0-y1)+'H'+x1,'ghost')+tx(x1+14,y0,xname,xname)+tx(x0,y1-14,yname,yname);
+ let buttons='',positions={},compact=false;
+ for(const [x,y,d] of vals){
+   const i=swap?y:x,j=swap?x:y,c=X(i),r=Y(j),id=x+','+y;
+   positions[id]=[c,r];
+   const a=Math.log(d+1)/Math.log(max+1);
+   let tag='次数 ('+id+')　次元 '+d,text=d,cls='',sty='';
+   if(mod){
+     const entries=at(k,x,y);
+     tag+='　'+entries.map(([mu,count])=>(count>1?count+' 個の ':'')+'S'+label(mu)).join(' ⊕ ');
+     const many=entries.length>2;
+     compact=compact||many;
+     text=entries.slice(0,many?1:2).map(([mu,count],idx)=>'<span>'+(idx?'⊕ ':'')+specht(mu,count)+'</span>').join('')+(many?'<small>ほか '+(entries.length-1)+' 種</small>':'');
+     cls='rep-tile math'+(entries.length===1?' solo':'');
+     sty='width:'+(gx-10)+'px;height:'+Math.min(gy-9,64)+'px;';
+   }else{
+     const diam=Math.round(Math.min(63,gap-10)*(.57+.43*a)),f=clamp(diam/(String(d).length*.6+.7),10,20);
+     const fill=a>.83?'var(--cell)':a>.62?'#79c5b0':a>.34?'#b3dfd1':'#d6ede5';
+     cls=a>.83?'white':'';
+     sty='width:'+gap+'px;height:'+gap+'px;--text:'+f+'px;--diam:'+diam+'px;--fill:'+fill+';'+(a<=.83?'color:#123d39':'');
+   }
+   buttons+='<button class="ball '+cls+'" data-grade="'+id+'" aria-label="'+tag+'" title="'+tag+'" style="left:'+c+'px;top:'+r+'px;'+sty+'">'+text+'</button>';
+ }
+ html('plot','<div class="plot-box" style="width:'+width+'px;height:'+height+'px">'+svg+'</svg>'+buttons+'</div>');
+ plot.scrollTop=Math.max(0,height-h);plot.scrollLeft=0;
+ if(!stroke&&motion())for(const el of all('.ball')){
+  const id=el.dataset.grade,old=lastPlot[id],pos=positions[id];
+  if(old&&el.animate)el.animate([{translate:(old[0]-pos[0])+'px '+(old[1]-pos[1])+'px'},{translate:'0 0'}],{duration:215,easing:'ease-out'});
+ }
+ lastPlot=positions;
+ all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+ html('grade-note',(swap?'横 t・縦 q': '横 q・縦 t')+'　·　'+(compact?'押すと全ての直和因子を表示':mod?'S の右上は分割の略記（21 は (2,1)）':'数字はその次数の次元')+(width>w+2||height>h+2?'　·　スクロール可':''));
+}
+function at(k,x,y){
+ const terms=[];
+ for(const mu of db.parts[N(k)]){
+   const c=db.data[k].s[mu].find(t=>t[0]===x&&t[1]===y)?.[2]||0;
+   if(c)terms.push([mu,c]);
+ }
+ return terms;
+}
+function gradeInfo(x,y){
+ const terms=at(key,x,y);
+ return {rep:terms.map(([mu,c])=>specht(mu,c)).join(' ⊕ '),sym:terms.map(([mu,c])=>(c===1?'':c)+sch(mu)).join(' + '),sum:sum(terms.map(([mu,c])=>db.dims[mu]*c)),
+  product:terms.map(([mu,c])=>c+' × '+db.dims[mu]).join(' + ')};
+}
+function readDegree(){
+ const v=active?.join(',');
+ for(const el of all('[data-grade]'))el.setAttribute('aria-pressed',String(el.dataset.grade===v));
+ for(const el of all('[data-mark]'))el.classList.toggle('chosen',el.dataset.mark===v);
+ if(!active){
+  const vals=db.data[key].dim,top=vals[vals.length-1];
+  html('read','<span>符号表現が現れる項</span>'+math(qt(top[0],top[1]).replace(/^1$/,'')+sch('1'.repeat(N(key))))+'<button class="link" data-jump="'+top[0]+','+top[1]+'">格子で見る →</button>');return;
+ }
+ const [x,y]=active,info=gradeInfo(x,y),wide=at(key,x,y).length>3;
+ const grade=x+','+y;
+ html('to-lesson',N(key)<=GH.limit?'02　格子の読み方 ↓':'02　三箱の例で読む ↓');
+ const twin=key==='31'&&(grade==='2,0'||grade==='1,1')?'<button class="link" data-jump="'+(grade==='2,0'?'1,1':'2,0')+'">もう一つの 5 次元へ ⇄</button>':'';
+ const paths=N(key)<=GH.limit?'<button class="link" data-openbasis="'+grade+'">基底を見る ↓</button>':'';
+ const rep=math(modName(key,grade)+' ≅ '+info.rep),ch=math('['+qt(x,y)+'] '+tilde(key)+' = '+info.sym);
+ const dim='<span class="calculation">次元　'+info.product+' = <b>'+info.sum+'</b></span>';
+ html('read','<div class="readout'+(wide?' wide':'')+'">'+rep+'<span class="ch-image">'+chArrow+ch+'</span>'+dim+'</div>'+twin+paths);
+}
+function centerDegree(){
+ const el=all('.ball').find(x=>x.dataset.grade===active?.join(',')),plot=$('plot');
+ if(el){plot.scrollLeft=el.offsetLeft-plot.clientWidth/2;plot.scrollTop=el.offsetTop-plot.clientHeight/2}
+}
+function chooseDegree(id){
+ active=id?id.split(',').map(Number):null;
+ readDegree();if(active)centerDegree();
+}
+function setView(next){
+ view=next;expanded=false;lastPlot={};
+ drawPlot();formula();centerDegree();
+}
+function openFive(id){
+ mode='s';spec='none';
+ if(key!=='31')change('31','edit',true);else formula();
+ chooseDegree(id);
+ scrollToSection('young');
+}
+function reduced(poly,s){
+ if(s==='none')return poly;
+ const out={};
+ for(let [q,t,c] of poly){
+   if((s==='q0'&&q)||(s==='t0'&&t))continue;
+   if(s==='q1'||s==='both')q=0;
+   if(s==='t1'||s==='both')t=0;
+   if(s==='same'){q+=t;t=0}
+   const id=q+','+t;
+   if(!out[id])out[id]=[q,t,0];
+   out[id][2]+=c;
+ }
+ return Object.values(out).filter(t=>t[2]);
+}
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function expand(k,b='s',s='none',interactive=false,tex=false){
+ const n=N(k),uv=b==='uv',rep=b==='S';
+ const items=[],part=uv?seq(n+1):db.parts[n],out=db.data[k][uv?'m':rep?'s':b];
+ const lp=tex?'\\big(':'(',rp=tex?'\\big)':')';
+ for(const idx of part){
+   const mu=uv?[n-idx,idx].filter(Boolean).sort((a,b)=>b-a).join(''):idx;
+   const poly=reduced(out[mu],s);
+   if(!poly.length)continue;
+   const den=b==='p'?db.z[mu]:1,g=poly.reduce((n,w)=>gcd(n,w[2]),den);
+   const minus=poly[0][2]<0?-1:1;
+   let str='';
+   poly.forEach(([x,y,m],i)=>{
+     const a=Math.abs(m/g),sign=m*minus<0?(tex?' - ':' − '):i?' + ':'';
+     const sym=tex?['q','t'].map((z,j)=>[x,y][j]?z+([x,y][j]===1?'':'^{'+[x,y][j]+'}'):'').join(''):qt(x,y);
+     let shown=x||y?(a===1?'':a)+sym:String(a);
+     if(!tex&&interactive&&s==='none')shown='<button class="polybit" data-mark="'+x+','+y+'" title="次数 ('+x+','+y+') を見る">'+shown+'</button>';
+     str+=sign+shown;
+   });
+   if(den/g!==1){
+     str=tex?'\\frac{'+str+'}{'+den/g+'}':'<span class="frac"><span>'+str+'</span><span>'+den/g+'</span></span>';
+   }else if(poly.length>1)str=lp+str+rp;
+   else if(!poly[0][0]&&!poly[0][1]&&Math.abs(poly[0][2])===g)str='';
+   const op=minus<0?(tex?'-':neg):items.length?(rep?'⊕':'+'):'';
+   const power=(v,j)=>j===0?'':j===1?v:v+'^{'+j+'}';
+   const base=tex?(uv?power('u',n-idx)+power('v',idx):b+'_{'+mu+'}'):(uv?pow('<i>u</i>',n-idx)+pow('<i>v</i>',idx):rep?specht(mu):sch(mu,b));
+   const single=interactive&&s==='none'&&!str?'<button class="polybit" data-mark="0,0" title="次数 (0,0) を見る">'+base+'</button>':base;
+   items.push(tex?op+str+base:'<span class="term">'+(op?'<span class="op">'+op+'</span>':'')+str+single+'</span>');
+ }
+ return items.join(tex?' ':'')||'0';
+}
+const arg={none:'q,t',q0:'0,t',t0:'q,0',q1:'1,t',t1:'q,1',same:'q,q',both:'1,1'};
+function formula(){
+ all('[data-b]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.b===mode)));
+ $('spec').value=spec;
+ const f=$('formula');
+ f.classList.remove('trim');
+ f.innerHTML=tilde(key)+'[<i>'+(mode==='uv'?'u + v':'X')+'</i>; <i>'+arg[spec]+'</i>] = '+expand(key,mode,spec,true);
+ const moduleView=view==='module';
+ const mark=spec==='none'?'':'('+arg[spec]+')';
+ const lhs=moduleView?modName(key)+mark+' ≅ ':'Hilb('+modName(key)+(mark?'; '+arg[spec]:'')+') = ';
+ const rhs=moduleView?expand(key,'S',spec,true):hilbert(key,spec,true);
+ html('view-formula',lhs+rhs);
+ measureFormula();
+ const notes={none:'係数の項を押すと、対応する格子点が選ばれます。',q0:'Hall–Littlewood 特殊化。q 次数 0 の列を取り出します。',t0:'t 次数 0 の行だけを取り出します。',q1:'q の次数を忘れ、各行を足します。',t1:'t の次数を忘れると、各行を一行図形として作った多項式の積になります。',same:'同じ総次数の項がまとまります。',both:'次数を全て忘れると、分割によらず正則表現の指標 p₁ⁿ になります。'};
+ html('formula-note',(moduleView?(spec==='none'?'上段の q, t は次数の印。下段は各表現を対称関数に移した式。':'上段は次数の印 q, t にも同じ値を代入した分解。'):'上段は各既約表現をその次元に置き換えた式。')+' '+notes[spec]);
+ html('basis-info',{uv:'<i>u, v</i> だけを残して展開。対称性は <i>u, v</i> を交換しても同じという意味。',s:'<i>s</i><sub>μ</sub> の係数は既約表現の重複度。',m:'<i>m</i><sub>μ</sub> は指数の並べ替えでできる相異なる単項式の和。',p:'<i>p</i><sub>μ</sub> は冪和の積。係数に共役型の中心化群の位数を掛けると指標値。'}[mode]+(spec!=='none'?'　<button class="link" data-spec="none">特殊化を解除</button>':''));
+ $('copyfield').hidden=true;
+ readDegree();
+}
+function measureFormula(){
+ const pair=[$('view-formula'),$('formula')];
+ pair.forEach(f=>f.classList.remove('trim'));
+ const big=pair.some(f=>f.scrollHeight>174);
+ for(const f of pair)f.classList.toggle('trim',f.scrollHeight>174&&!expanded);
+ $('expand').hidden=!big;
+ $('expand').textContent=expanded?'折りたたむ':'全て表示';
+}
+function compare(){
+ if(!$('compare').open)return;
+ html('comptable','<p class="quiet">各図形の二重次数付き次元。分割を押すとその図形を選択します。</p>'+db.parts[N(key)].map(k=>'<div class="comp"><button data-compare="'+k+'" aria-pressed="'+(key===k)+'">'+label(k)+'</button>'+math(hilbert(k))+'</div>').join(''));
+}
+function hilbert(k,s='none',interactive=false){
+ return reduced(db.data[k].dim,s).map(([x,y,c])=>{
+  const d=x||y?(c===1?'':c)+qt(x,y):c;
+  return interactive&&s==='none'?'<button class="polybit" data-mark="'+x+','+y+'">'+d+'</button>':'<span style="white-space:nowrap">'+d+'</span>';
+ }).join(' + ');
+}
+
+// Remember only the current path of partial derivatives for each shape.
+const sessions=new Map();
+function restoreDeriv(){
+ if(N(key)>GH.limit)return;
+ GH.start(rows(key));
+ for(const {axis,index} of sessions.get(key)||[])GH.step(axis,index);
+ sessions.delete(key);
+}
+const opName=({axis,index})=>'∂'+sub('<i>'+axis+'</i>'+index);
+function history(h){return h.slice().reverse().map(opName).join('')+' Δ'}
+function displayPoly(terms,k=Infinity){
+ if(!terms.length)return '0';
+ return terms.slice(0,k).map(({x,y,c},idx)=>{
+   let m=x.map((a,i)=>a||y[i]?xy(a,y[i],sub(i+1)):'').join('');
+   return (c<0?' − ':idx?' + ':'')+'<span style="white-space:nowrap">'+((Math.abs(c)===1&&m)?'':Math.abs(c))+m+'</span>';
+ }).join('')+(terms.length>k?' + …':'');
+}
+function showDerivativeGuide(ax,ay){
+ const n=N(key);
+ const sample=GH.basis(ax,ay)[0];
+ const steps=sample.history.map(({axis,index})=>vname(axis,axis==='x'?'q':'t')+sub(index)).join(' → ');
+ html('d-example',n===1?'一箱の行列式は定数なので、微分はすべて 0 になる。':
+  !sample.history.length?'次数 '+math('('+ax+', '+ay+')')+' の成分は、微分する前の Δ 自身が張る。':
+  '<span>Δ から '+math(steps)+(sample.history.length===1?' で':' の順に')+'微分すると、次数 '+math('('+ax+', '+ay+')')+' になる。</span><button class="small" data-demo="'+ax+','+ay+'">この微分を試す</button>');
+} 
+function showDeriv(){
+ const n=N(key),can=n<=GH.limit;
+ $('d-shape').value=can?key:'';
+ for(const button of all('[data-dshape]'))button.setAttribute('aria-pressed',String(button.dataset.dshape===key));
+ html('d-bar',math('λ = '+label(key))+'<span>'+(can?'変数 '+n+' 組　·　総次元 '+facts[n]:'01 で選んだ図形　·　微分の実験は 5 箱まで')+'</span>');
+ const columns=cellsOf(key);
+ const matrix=seq(n).map(i=>columns.map(([x,y])=>'<span>'+xy(x,y,sub(i+1))+'</span>').join('')).join('');
+ html('det','<div class="detwrap"><div class="math" style="min-width:max-content">Δ'+sub(key)+' = <span class="matrix" style="grid-template-columns:repeat('+n+',auto)">'+matrix+'</span></div></div>'+
+   (key==='21'?'<div class="quiet">三角形の符号付き面積の 2 倍</div>':'')+
+   (!can?'<p>この行列式は '+facts[n].toLocaleString('en-US')+' 項。上の一覧で 5 箱以下の図形を選ぶと、微分を試せます。</p>':''));
+ $('diff-lab').hidden=!can;
+ if(!can)return;
+ const demo=tours.find(([k])=>k===key);
+ const grades=db.data[key].dim;
+ const [ax,ay]=demo?demo[1].split(',').map(Number):grades[Math.floor((grades.length-1)/2)];
+ showDerivativeGuide(ax,ay);
+ $('operators').style.gridTemplateColumns='repeat('+n+',1fr)';
+ html('operators',['x','y'].map(axis=>seq(n).map(i=>'<button class="math '+(axis==='x'?'q':'t')+'" data-op="'+axis+(i+1)+'" aria-label="'+axis+(i+1)+' で微分">'+opName({axis,index:i+1})+'</button>').join('')).join(''));
+ drawDerivativeGrid();
+ paintDeriv();
+}
+function drawDerivativeGrid(){
+ const {maxX:cols,maxY:rr}=GH.state();
+ const dims=new Map(GH.dimensions().map(({dx,dy,dim})=>[dx+','+dy,dim]));
+ const long=cols>5||rr>5;
+ const layout=long?'repeat(4,1fr)':'18px repeat('+(cols+1)+',1fr)';
+ let grid='<div class="dtiles" style="grid-template-columns:'+layout+'">';
+ function cell(i,j){
+  const id=i+','+j,d=dims.get(id);
+  if(!d)return '<span></span>';
+  const tag='次数 ('+id+')、'+d+' 次元の基底を表示';
+  return '<button data-dpick="'+id+'" aria-label="'+tag+'" title="'+tag+'">'+(long?qt(i,j)+'<br>':'')+d+'</button>';
+ }
+ if(!long){
+  for(let j=rr;j>=0;j--){
+    grid+='<span class="t">'+j+'</span>';
+    for(let i=0;i<=cols;i++)grid+=cell(i,j);
+  }
+  grid+='<span></span>'+seq(cols+1).map(i=>'<span class="q">'+i+'</span>').join('');
+ }else for(let j=0;j<=rr;j++)for(let i=0;i<=cols;i++)grid+=cell(i,j);
+ const axes=long?'各項の下の数字が次元。':'横は <span class="q">x 次数</span>、縦は <span class="t">y 次数</span>。';
+ html('d-map','<div style="width:100%">'+grid+'</div><div class="hint" style="margin-top:10px">'+axes+'マスを押すとその次数の基底を表示。</div></div>');
+}
+function paintDeriv(){
+ const s=GH.state(),{dx,dy,terms}=s;
+ $('undo').disabled=$('origin').disabled=!s.history.length;
+ all('[data-op]').forEach(b=>b.disabled=s.zero);
+ html('deriv','<div>'+history(s.history)+' = '+displayPoly(terms,10)+'</div>'+(terms.length>10?'<button class="link" id="more-poly">全 '+terms.length+' 項を表示</button>':''));
+ if($('more-poly'))$('more-poly').onclick=()=>html('deriv',history(s.history)+' = '+displayPoly(terms));
+ const current=s.zero?null:dx+','+dy;
+ for(const btn of all('[data-dpick]'))btn.setAttribute('aria-pressed',String(btn.dataset.dpick===current));
+ const coord=GH.coordinates().map(({num,den},i)=>({num,den,i:i+1})).filter(t=>t.num).map(({num,den,i},j)=>
+   (num<0?' − ':j?' + ':'')+(den!==1?Math.abs(num)+'/'+den:Math.abs(num)===1?'':Math.abs(num))+'<i>B</i>'+sub(i)).join('');
+ html('coords',s.zero?'結果は 0。直前の式にこの変数は含まれていない。':'残った式の次数　'+math('('+dx+', '+dy+') ↔ '+qt(dx,dy))+'<br>基底で書くと　'+math(coord));
+ if(s.zero){html('basis-title','零多項式');html('d-basis','');html('d-frob','');return}
+ const basis=GH.basis(dx,dy),info=gradeInfo(dx,dy);
+ html('basis-title','次数 ('+dx+', '+dy+') の基底');
+ html('d-basis',basis.map((b,i)=>'<button class="math" data-pick="'+i+'"><i>B</i>'+sub(i+1)+' = '+history(b.history)+' = '+displayPoly(b.terms,3)+'</button>').join(''));
+ html('d-frob',math(modName(key,dx+','+dy)+' ≅ '+info.rep)+'　　Frobenius 指標　'+math(info.sym)+'　　次元　'+info.product+' = '+info.sum+'　　 <button class="link" data-back="'+dx+','+dy+'">第 1 章で確認 ↑</button>');
+}
+$('undo').onclick=()=>{GH.undo();paintDeriv()};
+$('origin').onclick=()=>{GH.start(rows(key));paintDeriv()};
+function pickDiff(dx,dy,i){GH.pick(dx,dy,i);paintDeriv()}
+function switchDiff(k){
+ if(k===key||!k||N(k)>GH.limit)return;
+ const top=$('d-controls').getBoundingClientRect().top;
+ change(k);
+ // The formula above the lab can shrink or grow when the shape changes.
+ const shift=$('d-controls').getBoundingClientRect().top-top;
+ if(Math.abs(shift)>1)window.scrollBy({top:shift,behavior:'instant'});
+}
+$('d-shape').onchange=()=>switchDiff($('d-shape').value);
+$('challenge').onclick=()=>{
+ switchDiff('21');$('origin').onclick();scrollToSection('diff');
+};
+// 02 has its own differential space. Compute the multiplicities here from
+// traces of permutations, independently of the HHL calculation used in 01.
+const tutorial=GH.create();
+const tours=[
+ ['21','1,0','標準表現'],
+ ['22','1,1','正方形'],
+ ['31','2,0','同じ 5 次元'],
+ ['41','3,1','小行列式'],
+ ['32','2,1','重複度 2'],
+ ['221','1,2','転置'],
+ ['311','2,1','自己転置']
+];
+let lessonKey,lessonGrade,lessonCells,lessonRows,lessonTop;
+const detName=k=>'Δ'+sub(k);
+const lessonItem=id=>lessonRows.find(r=>r.id===id);
+function startLesson(){
+ const choices=attr=>tours.map(([k,,title])=>'<button data-'+attr+'="'+k+'">'+mini(k)+'<span>'+label(k)+'<small>'+title+'</small></span></button>').join('');
+ const options=seq(tutorial.limit).flatMap(i=>db.parts[i+1]).map(k=>'<option value="'+k+'">'+label(k)+'</option>').join('');
+ html('lesson-presets',choices('tutorial'));
+ html('d-presets',choices('dshape'));
+ html('lesson-shape',options);
+ html('d-shape','<option value="" disabled hidden>図形を選択</option>'+options);
+ $('lesson-shape').onchange=()=>loadLesson($('lesson-shape').value);
+ loadLesson('21');
+}
+function loadLesson(k,target){
+ const n=N(k),tour=tours.find(t=>t[0]===k);
+ lessonKey=k;lessonCells=cellsOf(k);lessonTop=tutorial.start(rows(k));
+ const {dx:X,dy:Y}=lessonTop;
+ $('lesson-shape').value=k;
+ all('[data-tutorial]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.tutorial===k)));
+ const shape=$('lesson-boxes');
+ shape.style.gridTemplateColumns='repeat('+k[0]+',var(--box))';
+ shape.style.gridTemplateRows='repeat('+k.length+',var(--box))';
+ const hue=(x,y)=>x&&y?'mix':x?'q':y?'t':'constant';
+ html('lesson-boxes',lessonCells.map(([x,y],i)=>'<button class="'+hue(x,y)+'" data-col="'+i+'" style="grid-area:'+(k.length-y)+' / '+(x+1)+'" aria-label="'+xyPlain(x,y)+' の列">'+xy(x,y)+'</button>').join(''));
+ const columns=lessonCells.map(([x,y],i)=>'<span data-column="'+i+'" class="'+hue(x,y)+'">'+seq(n).map(j=>'<span>'+xy(x,y,sub(j+1))+'</span>').join('')+'</span>').join('');
+ html('lesson-det',detName(k)+' = <span class="matrix" style="grid-template-columns:repeat('+n+',auto)">'+columns+'</span>');
+ column(String(k==='41'?3:k==='21'?1:n-1));
+ const coords=n===1?'(<i>x</i>₁, <i>y</i>₁)':'(<i>x</i>₁, <i>y</i>₁), …, (<i>x</i>'+sub(n)+', <i>y</i>'+sub(n)+')';
+ html('lesson-det-text','<p>箱に書いた '+math(lessonCells.map(([i,j])=>xy(i,j)).join(', '))+' を '+n+' 個の点 '+math(coords)+' で評価する。'+(2*n)+' 個の座標は独立な変数のままにしておく。点の番号を入れ替えると対応する行も入れ替わる。これが対称群 '+math(sch(n,'S'))+' の作用だ。</p><p>行列式の各項は、どの列からも因子を一つずつ取る。だから箱の指数を足すだけで Δ の二重次数がわかる。</p><div class="degree-tally">'+['x','y'].map((v,i)=>'<span class="'+(i?'t':'q')+'">'+v+' 次数　'+lessonCells.map(c=>c[i]).join(' + ')+' = <b>'+(i?Y:X)+'</b></span>').join('')+math('⟶　('+X+', '+Y+')')+'</div>');
+ const ops=z=>n<=3?seq(n).map(i=>opName({axis:z,index:i+1})).join(', '):opName({axis:z,index:1})+', …, '+opName({axis:z,index:n});
+ html('lesson-def',modName(k)+' = ℂ['+ops('x')+', '+ops('y')+'] '+detName(k));
+ html('lesson-space',modName(k,'a,b'));
+ const types=db.parts[n],cycles=types.slice().reverse();
+ lessonRows=tutorial.dimensions().sort((u,v)=>u.dx+u.dy-v.dx-v.dy||v.dx-u.dx).map(({dx:a,dy:b,dim})=>{
+   const chars=cycles.map(rho=>({rho,size:facts[n]/db.z[rho],value:tutorial.trace(a,b,rho)}));
+   const parts=types.map(m=>[m,sum(chars.map(t=>t.size*t.value*db.character(m,t.rho)))/facts[n]]).filter(([,c])=>c);
+   const mon=a+b?qt(a,b):'';
+   const rep=parts.map(([m,c])=>specht(m,c)).join(' ⊕ ');
+   const sym=parts.map(([m,c])=>(c>1?c:'')+sch(m)).join(' + ');
+   const grouped=s=>parts.length>1?'('+s+')':s;
+   return {a,b,id:a+','+b,dim,chars,parts,rep,sym,mon,repTerm:mon+grouped(rep),schurTerm:mon+grouped(sym),dimTerm:mon?(dim===1?'':dim)+mon:'1'};
+ });
+ const first=tour?.[1]||lessonRows.reduce((v,w)=>v.dim>=w.dim?v:w).id;
+ const selected=lessonItem(target)||lessonItem(first);
+ const tips={
+  '21':'三点の既約表現は、自明表現 '+math(specht('3'))+'、標準表現 '+math(specht('21'))+'、符号表現 '+math(specht('111'))+' の三種類。次数 (1,0) は <i>y</i> で微分したあとに残る <i>x</i> の一次式だ。',
+  '31':'<button class="link" data-focusgrade="2,0">次数 (2,0)</button> と <button class="link" data-focusgrade="1,1">次数 (1,1)</button> の行を比べよう。どちらも次元は 5。互換のトレースはどう違う？',
+  '22':'次数 (1,1) では、<i>x</i> と <i>y</i> で一度ずつ微分する。同じ点で微分する場合に注目しよう。',
+  '41':'次数 (3,1) では、<i>x</i> で合計 3 回微分する。その 3 回を一つの点に集中させると、式がぐっと簡単になる。',
+  '32':'次数 (2,1) の行には、三種類の既約表現がある。'+math(specht('311'))+' の前の 2 は、同じ型が 2 個あるという意味だ。',
+  '221':'(3,2) の列のうち <i>x</i>² が <i>y</i>² に移り、<i>xy</i> はそのまま。次数 (2,1) で見た 22 次元の表現を、今度は次数 (1,2) で探そう。',
+  '311':'<button class="link" data-focusgrade="2,1">次数 (2,1)</button> と <button class="link" data-focusgrade="1,2">次数 (1,2)</button> を切り替えて、各既約表現の個数を比べよう。'
+ };
+ html('lesson-tip',tips[k]||'表の一行が一つの二重次数に対応する。次元をすべて足すと '+n+'! = '+facts[n]+' になる。');
+ html('example-grades',lessonRows.map(r=>'<button data-lesson="'+r.id+'" class="math"><span>('+r.a+', '+r.b+')</span><span>'+r.rep+'</span><span>'+r.schurTerm+'</span><span>'+r.dim+'</span></button>').join(''));
+ const buildLine=(name,rel,field,op)=>'<div class="lesson-line"><span>'+name+'</span><div class="math">'+rel+' '+lessonRows.map((r,i)=>(i?' '+op+' ':'')+'<button class="polybit" data-term="'+r.id+'">'+r[field]+'</button>').join('')+'</div></div>';
+ html('example-lines',buildLine('既約分解',modName(k)+' ≅','repTerm','⊕')+buildLine('Schur 展開',tilde(k)+' =','schurTerm','+')+buildLine('次数ごとの次元','Hilb('+modName(k)+') =','dimTerm','+'));
+ html('trace-picks',types.map(mu=>'<button class="math" data-irrep="'+mu+'">'+specht(mu)+'</button>').join(''));
+ showLesson(selected.id,true);
+}
+function column(index){
+ const [x,y]=lessonCells[+index];
+ all('[data-col]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.col===index)));
+ all('[data-column]').forEach(el=>el.classList.toggle('lit',el.dataset.column===index));
+ const description=x+y?'点 <i>i</i> での値は '+math(xy(x,y,'ᵢ'))+'。この列は <span class="q">x 次数に '+x+'</span>、<span class="t">y 次数に '+y+'</span> を加える。':'どの点で評価しても値はすべて 1。二つの次数には 0 ずつ加わる。';
+ html('col-hint','<span class="quiet">箱を押して列をたどる　·　第 '+(+index+1)+' 列</span><br>'+description);
+}
+function triangleProof(a,b,ir){
+ let proof='';
+ if(a&&b){
+  proof='<h4>微分する前の Δ</h4><div class="math">⟨ Δ<sub>21</sub> ⟩　≅　'+ir+'</div><p>両方の次数が 1 になるのは出発点だけ。二つの点の番号を交換すると、行列式は符号が反転する。よってこの直線は <b>符号表現</b>。</p>';
+ }else if(!a&&!b){
+  proof='<h4>両方を微分して、定数に</h4><div class="math">∂<sub>x₃</sub> ∂<sub>y₁</sub> Δ<sub>21</sub> = ∂<sub>x₃</sub> (<i>x</i>₃ − <i>x</i>₂) = 1</div><p>定数全体は 1 次元。点の番号をどう入れ替えても 1 は動かないので、これは <b>自明表現</b>。</p>';
+ }else{
+  const axis=a?'y':'x',z=a?'x':'y',pairs=a?['32','13','21']:['23','31','12'];
+  const variable=i=>vname(z,a?'q':'t')+sub(i);
+  const lines=pairs.map(([i,j],k)=>'<div>'+opName({axis,index:k+1})+' Δ = '+variable(i)+' − '+variable(j)+'</div>').join('');
+  proof='<h4>'+axis+' で微分すると、'+z+' が残る</h4><div class="math diff-list">'+lines+'</div><p>三つの和は 0。最初の二つは独立だから <b>2 次元</b>。係数の和が 0 の一次式全体を張る。</p><div class="math subspace">⟨ '+variable(1)+' − '+variable(3)+', '+variable(2)+' − '+variable(3)+' ⟩ ≅ '+ir+'</div><p>番号の置換は三つの係数を入れ替える。ℂ³ の中の「係数の和が 0」という平面は、<b>標準表現</b>そのものだ。</p>';
+ }
+ return proof;
+}
+function exampleProof(r){
+ const {a,b,id,dim,rep,chars}=r,k=lessonKey,n=N(k);
+ if(k==='21')return triangleProof(a,b,rep);
+ const {dx:X,dy:Y}=lessonTop;
+ if(n===1)return '<h4>一つの箱</h4><p>Δ は定数 1。どの偏微分も 0 なので、自明表現が一つだけ残る。</p>';
+ if(a===X&&b===Y)return '<h4>微分する前の Δ</h4><p>最高次数には Δ 自身が張る直線がある。二つの行を交換すると符号が反転するので、これは符号表現 '+math(rep)+' だ。</p>';
+ const poly=tutorial.basis(a,b)[0];
+ const h=history(poly.history),expression=h+' = '+displayPoly(poly.terms);
+ if(a+b===0)return '<h4>定数まで微分する</h4><div class="math">'+expression+'</div><p>点の番号を入れ替えても定数は動かない。したがって自明表現 '+math(rep)+' が一つだけ現れる。</p>';
+ const trace=chars.find(t=>t.rho==='2'+'1'.repeat(n-2)).value;
+ let insight='';
+ if(k==='22'&&id==='1,1'){
+  insight='同じ点の <i>x</i>₁ と <i>y</i>₁ で微分すると、1 行目は最後の <i>xy</i> 列だけが 1 になる。余因子は '+math('−Δ<sub>21</sub>(2,3,4)')+'。点 2, 3, 4 が作る三角形の符号付き面積の −2 倍だ。';
+ }else if(k==='41'&&id==='3,1'){
+  insight='1 行目で 3 回の微分に耐えるのは 4 列目の <i>x</i>₁³ だけ。余因子の符号は (−1)⁵。したがって '+math('∂<sub>x₁</sub>³ Δ<sub>41</sub> = −6 Δ<sub>31</sub>(2,3,4,5)')+'。右辺は点 2〜5 で作った小行列式だ。';
+ }else if(k==='31'&&['2,0','1,1'].includes(id)){
+  insight='点 1 と 2 を交換する行列のトレースは <b>'+(trace>0?'+1':'−1')+'</b>。固有値は ±1 なので、固定される部分空間は (5 '+(trace>0?'+':'−')+' 1) / 2 = <b>'+((5+trace)/2)+' 次元</b>。<button class="link" data-focusgrade="'+(a===2?'1,1':'2,0')+'">もう一つの 5 次元と比べる</button>';
+ }else if(k==='32'&&id==='2,1'){
+  insight=math(specht('311'))+' は 6 次元。これが 2 個あるので、22 次元のうち 12 次元を占める。下の「既約表現の個数」を開くと、置換のトレースからこの 2 が出る。';
+  insight+=' <button class="link" data-mirror="221">転置した (2,2,1) の次数 (1,2) へ</button>';
+ }else if(k==='221'&&id==='1,2'){
+  insight='変数 <i>xᵢ</i> と <i>yᵢ</i> を一斉に交換すると、列の並べ替えによる符号を除いて Δ<sub>32</sub> が得られる。この交換は点の置換と可換なので、対応する次数では既約分解が一致する。'+math(specht('311'))+' はやはり 2 個。<button class="link" data-mirror="32">転置した (3,2) の次数 (2,1) へ</button>';
+ }else if(k==='311'&&a+b===3&&a*b===2){
+  insight='全ての <i>xᵢ</i> と <i>yᵢ</i> を交換すると、列は <i>x</i> と <i>y</i>、<i>x</i>² と <i>y</i>² の二組が入れ替わる。符号が 2 回反転するから Δ はそのまま。この交換は点の番号の置換と可換なので、二つの 16 次元の空間は表現として同型だ。<button class="link" data-focusgrade="'+b+','+a+'">次数 ('+b+', '+a+') と比べる</button>';
+ }else if(a+b===1){
+  insight='添字を入れ替えると係数が入れ替わる。係数の和が 0 の一次式全体は '+(n-1)+' 次元で、対称群の標準表現になる。';
+ }else{
+  insight='点 1 と 2 を交換する行列のトレースは '+trace+'。この置換で固定される部分空間の次元は '+((dim+trace)/2)+' だ。';
+ }
+ const eq=poly.terms.length<=6?'<div class="math sample-eq">'+expression+'</div>':'<details class="sample-details"><summary>微分の例　'+math(h)+'　全 '+poly.terms.length+' 項</summary><div class="math sample-eq">'+expression+'</div></details>';
+ return '<h4>次数 ('+a+', '+b+') への微分</h4><p>Δ の次数は ('+X+', '+Y+')。<span class="q">x で '+(X-a)+' 回</span>、<span class="t">y で '+(Y-b)+' 回</span>微分した式をすべて集めると、独立なものは '+dim+' 個。</p>'+eq+'<p>'+insight+'</p><div class="math">'+modName(k,id)+' ≅ '+rep+'</div>';
+}
+function showLesson(id,reveal=false){
+ const r=lessonItem(id);
+ if(!r)return;
+ lessonGrade=id;
+ for(const el of all('[data-lesson]')){
+   const selected=el.dataset.lesson===id;
+   el.setAttribute('aria-pressed',String(selected));
+   if(selected&&reveal){
+     const list=$('example-grades');
+     list.scrollTop=el.offsetTop-(list.clientHeight-el.offsetHeight)/2;
+   }
+ }
+ for(const el of all('[data-term]')){
+   el.classList.toggle('chosen',el.dataset.term===id);
+   el.setAttribute('aria-pressed',String(el.dataset.term===id));
+ }
+ html('example-proof',exampleProof(r));
+ const dims=r.parts.map(([mu,c])=>(c===1?'':c+' × ')+db.dims[mu]).join(' + ');
+ const explanation=r.parts.length>1?'各表現の次元に個数を掛けて足すと、'+math(dims+' = '+r.dim)+'。':math(r.rep)+' の次元は '+r.dim+'。';
+ html('example-note','次数 ('+r.a+', '+r.b+') の項は '+math(r.repTerm)+' '+chArrow+' '+math(r.schurTerm)+'。'+explanation+'したがって次元の式には '+math(r.dimTerm)+' が現れる。'+(lessonKey==='21'&&r.dim===2?'二つの標準表現の項をまとめると、'+math('('+qt(1,0)+' + '+qt(0,1)+')'+sch('21'))+' になる。':''));
+ traceReading((r.parts.find(([,c])=>c>1)||r.parts[0])[0]);
+}
+function traceReading(mu){
+ const r=lessonItem(lessonGrade),n=N(lessonKey);
+ for(const el of all('[data-irrep]'))el.setAttribute('aria-pressed',String(el.dataset.irrep===mu));
+ const entries=r.chars.map(({rho,size,value})=>{
+   const irr=db.character(mu,rho);
+   return [label(rho),size,value,irr,size*value*irr];
+ });
+ const headers=['巡回型','置換の数','χ','χ<sup>'+mu+'</sup>','3 列の積'];
+ const total=sum(entries.map(e=>e[4]));
+ const sumText=entries.map(e=>e[4]).filter(Boolean).map((v,i)=>v<0?' − '+Math.abs(v):(i?' + ':'')+v).join('')||'0';
+ html('trace-table','<div class="trace-wrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+entries.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p>次数 ('+r.a+', '+r.b+') での '+math(specht(mu))+' の個数は、右端の列の和を '+n+'! で割ると求まる。</p><div class="math trace-sum">('+sumText+') / '+facts[n]+' = <b>'+total/facts[n]+'</b></div>');
+}
+function openBasis(id,example=false){
+ if(example&&key!==lessonKey)change(lessonKey);
+ if(N(key)>GH.limit)return;
+ const [a,b]=id.split(',').map(Number);
+ if(example&&key==='21'){
+   GH.start([2,1]);
+   if(!b)GH.step('y',1);
+   if(!a)GH.step('x',b?1:3);
+   paintDeriv();
+ }else pickDiff(a,b,0);
+ scrollToSection('diff');
+}
+$('gh-help').onclick=$('to-lesson').onclick=()=>N(key)<=GH.limit?loadLesson(key,active?.join(',')):loadLesson('21');
+$('lesson-triangle').onclick=()=>loadLesson('21');
+$('example-back').onclick=()=>{
+ spec='none';mode='s';view='module';
+ if(key!==lessonKey)change(lessonKey);else setView(view);
+ chooseDegree(lessonGrade);scrollToSection('young');
+};
+// The step 2 link suggests a path without performing it or replacing the current derivative.
+// The later step 3 link opens the result of the worked calculation.
+$('calculate').onclick=ev=>{
+ if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+ if(key!==lessonKey)change(lessonKey);
+ const {a,b}=lessonItem(lessonGrade);
+ showDerivativeGuide(a,b);
+};
+$('example-diff').onclick=()=>openBasis(lessonGrade,true);
+
+// General controls
+html('size',opts(seq(db.max).map(i=>i+1)));
+$('size').onchange=()=>{
+ const n=+$('size').value;
+ const initial=['','1','2','21','31','32','321','421','431'];
+ change(initial[n]);
+};
+$('transpose').onclick=()=>change(transpose(key),'flip',true);
+$('compare').ontoggle=compare;
+$('spec').onchange=()=>{spec=$('spec').value;expanded=false;formula()};
+$('expand').onclick=()=>{expanded=!expanded;measureFormula()};
+$('latex').onclick=async()=>{
+ const tex='\\widetilde H_{'+key+'}['+(mode==='uv'?'u+v':'X')+';'+arg[spec]+'] = '+expand(key,mode,spec,false,true);
+ const field=$('copyfield');
+ let ok=false;
+ try{await navigator.clipboard.writeText(tex);ok=true}catch{
+  field.hidden=false;field.value=tex;field.select();
+  try{ok=document.execCommand('copy')}catch{}
+  if(ok)field.hidden=true;
+ }
+ $('latex').textContent=ok?'コピーしました':'選択してコピー';
+ clearTimeout(flash);flash=setTimeout(()=>$('latex').textContent='TeX をコピー',1800);
+};
+$('theme').onclick=()=>document.documentElement.classList.toggle('dark');
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button');if(!btn||btn.disabled)return;
+ const d=btn.dataset;
+ if(d.shape)change(d.shape,'edit',true);
+ else if(d.view)setView(d.view);
+ else if(d.col)column(d.col);
+ else if(d.tutorial)loadLesson(d.tutorial);
+ else if(d.mirror){
+  const pos=$('example-grades').getBoundingClientRect().top;
+  loadLesson(d.mirror);
+  window.scrollBy({top:$('example-grades').getBoundingClientRect().top-pos,behavior:'instant'});
+ }
+ else if(d.irrep)traceReading(d.irrep);
+ else if(d.lesson||d.term||d.focusgrade)showLesson(d.lesson||d.term||d.focusgrade,!d.lesson);
+ else if(d.five)openFive(d.five);
+ else if(d.openbasis)openBasis(d.openbasis);
+ else if(d.flip)change(transpose(key),'flip',true);
+ else if(d.example||d.compare){
+  spec='none';mode='s';change(d.example||d.compare,'edit',true);scrollToSection('young');
+ }else if(d.dshape)switchDiff(d.dshape);
+ else if(d.b){mode=d.b;expanded=false;formula()}
+ else if(d.spec){spec=d.spec;expanded=false;formula()}
+ else if(d.jump||d.mark||d.grade)chooseDegree(d.jump||d.mark||d.grade);
+ else if(d.op){GH.step(d.op[0],+d.op[1]);paintDeriv()}
+ else if(d.demo||d.dpick){const [x,y]=(d.demo||d.dpick).split(',').map(Number);pickDiff(x,y,0)}
+ else if(d.pick){const s=GH.state();pickDiff(s.dx,s.dy,+d.pick)}
+ else if(d.back){active=null;mode='s';spec='none';formula();chooseDegree(d.back);scrollToSection('young')}
+});
+function onScroll(){
+ let id='young';
+ for(const k of ['module','diff','refs'])if($(k).getBoundingClientRect().top<window.innerHeight*.32)id=k;
+ for(let a of all('nav a'))a.classList.toggle('active',a.hash==='#'+id);
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+let pending;
+window.addEventListener('resize',()=>{
+ cancelAnimationFrame(pending);
+ pending=requestAnimationFrame(()=>{if(stroke)finishStroke({pointerId:stroke.id},true);drawBoard();lastPlot={};drawPlot();readDegree();centerDegree();measureFormula();onScroll()});
+});
+startLesson();
+restoreDeriv();renderYoung();showDeriv();onScroll();
+})();
+</script>
+</body>
+</html>
